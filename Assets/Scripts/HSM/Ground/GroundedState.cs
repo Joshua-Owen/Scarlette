@@ -1,5 +1,6 @@
-using Unity.VisualScripting;
-using UnityEngine;
+
+
+using System;
 
 public class GroundedState : PlayerState
 {
@@ -7,21 +8,42 @@ public class GroundedState : PlayerState
     {
     }
 
-    public override void Enter()
-    {
-        base.Enter();
-        //Debug.Log("Entered Grounded");
-    }
-
     public override void Update()
-    {
-        base.Update();
-        
-        
-        
-        
+    {      
         player.Movement.HandleGroundGravity();
         
+    }
+
+    protected bool TryGroundedTransitions()
+    {
+        if (!player.Grounded.IsGrounded && !player.isOnSlope)
+        {
+            return Go(stateMachine.fallState);
+        }
+        if (player.Inputs.JumpPressed)
+        {
+            return Go(stateMachine.jumpState);
+        }
+        if (player.Inputs.DodgePressed)
+        {
+            return Go(stateMachine.dodgeState);
+        }
+        if (player.Inputs.HackPressed && CanHackTarget())
+        {
+            return Go(stateMachine.hackState);
+        }
+
+        return false;
+    }
+    bool CanHackTarget()
+    {
+        var target = player.TargetFndr.currentTarget;
+        return player.TargetFndr.isLockedOn && target != null && target.GetComponent<HackableObject>() != null;
+    }
+    protected bool Go(PlayerState next)
+    {
+        stateMachine.ChangeState(next);
+        return true;
     }
 
     public override void Exit()

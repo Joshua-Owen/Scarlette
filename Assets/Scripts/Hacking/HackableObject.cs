@@ -8,7 +8,7 @@ public class HackableObject : MonoBehaviour
     public HackData Data => hackData;
 
 
-    public void ExecuteAbiliity(string abilityName)
+    public void ExecuteAbility(string abilityName)
     {
         switch (abilityName)
         {

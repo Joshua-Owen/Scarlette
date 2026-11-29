@@ -4,6 +4,7 @@ public class PlayerStateMachine : MonoBehaviour
 {
     public PlayerState currentState;
     private PlayerController player;
+    PlayerState pending;
 
     public IdleState idleState;
     public MoveState moveState;
@@ -15,6 +16,8 @@ public class PlayerStateMachine : MonoBehaviour
     public AttackState attackState;
     public DodgeState dodgeState;
     public HackState hackState;
+
+    
     private void Awake()
     {
         player =  GetComponent<PlayerController>();
@@ -36,9 +39,16 @@ public class PlayerStateMachine : MonoBehaviour
         ChangeState(idleState);
     }
 
+    public void RequestState(PlayerState s) => pending ??= s;
+    
     private void Update()
     {
         currentState?.Update();
+        if (pending != null) 
+        {
+            var s = pending; pending = null; 
+            ChangeState(s); 
+        }
     }
 
     public void ChangeState(PlayerState nextState)
@@ -48,7 +58,7 @@ public class PlayerStateMachine : MonoBehaviour
         currentState = nextState;
 
         currentState.Enter();
-        //Debug.Log($"Current State : {currentState}");
+        Debug.Log($"Current State : {currentState}");
     }
 }
 

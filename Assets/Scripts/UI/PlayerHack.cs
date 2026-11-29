@@ -1,341 +1,182 @@
-
-using System;
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+
+public enum HackResult { Valid, Partial, Invalid }
 
 public class PlayerHack : MonoBehaviour
 {
     [SerializeField] PlayerInputs playerInputs;
+    [SerializeField] PlayerHackController controller;
     public PlayerInputs Inputs => playerInputs;
-    [SerializeField] TargetFinder targetFinder;
-    public TargetFinder Target => targetFinder;
-    [SerializeField] PlayerHackController playerHackController;
-    public PlayerHackController HackController => playerHackController;
+    public PlayerHackController HackController => controller;
+
     public GameObject HackUI;
-    //[SerializeField] TextMeshProUGUI comboListUI;
-    //public bool isHacking;
-    public float comboValidSeconds = .8f;
-    public float comboInvalidSeconds = 1.5f;
-    public float comboPartialSeconds = 1f;
-    Coroutine highlightRoutine;
-    int ComboListLength;
-    readonly List<HackComboRow> candidateComboRows = new List<HackComboRow>();
-
+    public Slider timerBar;
+    public Transform sequenceContainer, comboListContainer;
+    public Image sequenceBG, combosBG;
+    [SerializeField] GameObject arrowIconPrefab, comboRowPrefab;
     [SerializeField] Sprite[] arrowSprites = new Sprite[4];
-    [SerializeField] GameObject arrowIconPrefab;
-    public Transform sequenceContainer;
-    public Transform comboListContainer;
+
+    public float comboValidSeconds = .8f, comboInvalidSeconds = 1.5f, comboPartialSeconds = 1f;
+    public int maxSequenceLength = 8;
     public bool isShowingResult;
-    [SerializeField] GameObject comboRowPrefab;
-    public Image sequenceBG;
-    public Image combosBG;
 
-    void Update()
+    Coroutine resultRoutine;
+    Color sequenceBGBase, combosBGBase;
+
+    void Awake()
     {
-        
-    }   
+        sequenceBGBase = sequenceBG.color;
+        combosBGBase = combosBG.color;
+        timerBar.minValue = 0f;
+        timerBar.maxValue = controller.inputTimeLimit;
+    }
 
-
+    // Called every frame from HackState.Update
     public void HandleHackValidation()
     {
-        if(isShowingResult) return;
-        string direction = HackInputHandler();
-        if (!HackController.isTimerRunning)
-        {
-            HackController.BeginSequence();
-        }
-        if(direction != null)
-        {
-         
-            HackController.AddDirection(direction);
-            AddArrowToContainerUI(direction, sequenceContainer);
-            UpdateComboListHightlight();
-        }
-        if (HackController.SequenceLength > 0 && (Inputs.HackConfirm || HackController.SequenceLength >= 8))
-        {
-            string ability = HackController.CheckSequence();
-            
-            if (ability != null)
-            {
-                HackController.currentTarget.ExecuteAbiliity(ability);
-                HackController.StopHackingTimer();
-                StartCoroutine(ChangeSequenceArrowUIColour(Color.green, comboValidSeconds));
-                    //FindComboRow(ability);
-                StartCoroutine(ChangeComboListArrowUIColour(ability));
-                StartCoroutine(ChangeBackgroundColour(sequenceBG,Color.green, comboValidSeconds));
-                HackController.inputTimer = HackController.inputTimeLimit;
-                HackController.timerBar.value = HackController.inputTimeLimit;
-                ResetComboList();
-            }
-            else if (HackController.SequenceLength > 0 && HackController.IsValidPartialSequence())
-            {
-                UpdateComboListHightlightPartial();
-                StartCoroutine(ChangeSequenceArrowUIColour(Color.yellow, comboPartialSeconds));
-                StartCoroutine(ChangeBackgroundColour(sequenceBG,Color.yellow, comboPartialSeconds));
-            }  
-            else
-            {
-                StartCoroutine(ChangeSequenceArrowUIColour(Color.red, comboInvalidSeconds));
-                StartCoroutine(ChangeBackgroundColour(sequenceBG,Color.red, comboInvalidSeconds));
-                ResetComboList();
-            }                   
+        if (isShowingResult) return;
 
+        if (controller.TickTimer()) { ShowResult(HackResult.Invalid); return; }
+        timerBar.value = controller.TimeLeft;
+
+        char? dir = ReadDirection();
+        if (dir.HasValue)
+        {
+            controller.AddDirection(dir.Value);
+            AddArrow(dir.Value, sequenceContainer);
+
+            if (!controller.HasPrefixMatch()) { ShowResult(HackResult.Invalid); return; }
+            RefreshComboList(Color.lightBlue);
+        }
+
+        if (controller.SequenceLength == 0) return;
+
+        bool confirm = Inputs.HackConfirm;
+        bool full = controller.SequenceLength >= maxSequenceLength;
+        if (!confirm && !full) return;
+
+        string ability = controller.FindAbility();
+        if (ability != null)
+        {
+            controller.currentTarget.ExecuteAbility(ability);
+            ShowResult(HackResult.Valid);
+        }
+        else
+        {
+            // Full but not a match can never succeed, so fail instead of sitting on yellow
+            ShowResult(full ? HackResult.Invalid : HackResult.Partial);
         }
     }
 
-
-    public int GetArrowIndex (string direction)
+    void ShowResult(HackResult result)
     {
-        return direction switch
-        {
-            "^" => 0,
-            "v" => 1,
-            "<" => 2,
-            ">" => 3,
-            _  => -1
-        };
+        if (resultRoutine != null) StopCoroutine(resultRoutine);
+        resultRoutine = StartCoroutine(ResultRoutine(result));
     }
 
-    public void AddArrowToContainerUI(string direction, Transform container )
-    {
-        int index = GetArrowIndex(direction);
-
-        if(index == -1) throw new Exception("Invalid Directional input");
-        
-        var currentArrow = Instantiate(arrowIconPrefab,container);
-        
-        currentArrow.GetComponent<Image>().sprite = arrowSprites[index]; 
-
-        if(container.Equals(comboListContainer))
-        {
-            currentArrow.GetComponent<Image>().color = Color.skyBlue;
-        }
-    }
-
-    
-
-    public IEnumerator ChangeSequenceArrowUIColour(Color validateColor, float time)
+    IEnumerator ResultRoutine(HackResult result)
     {
         isShowingResult = true;
+        controller.StopTimer();
+        timerBar.value = controller.inputTimeLimit;
 
-        foreach (Transform arrow in sequenceContainer )
+        (Color colour, float time) = result switch
         {
-            arrow.GetComponent<Image>().color = validateColor;
-        }
+            HackResult.Valid   => (Color.green,  comboValidSeconds),
+            HackResult.Partial => (Color.yellow, comboPartialSeconds),
+            _                  => (Color.red,    comboInvalidSeconds),
+        };
+
+        TintArrows(sequenceContainer, colour);
+        RefreshComboList(result == HackResult.Valid ? Color.softBlue : colour);
+        var bg = new Color(colour.r, colour.g, colour.b, .5f);
+        sequenceBG.color = bg;
+        if (result == HackResult.Invalid) combosBG.color = bg;
+
         yield return new WaitForSeconds(time);
-        
+
+        sequenceBG.color = sequenceBGBase;
+        combosBG.color = combosBGBase;
         isShowingResult = false;
-       
-        if(validateColor != Color.yellow )
+
+        if (result == HackResult.Partial)
         {
+            TintArrows(sequenceContainer, Color.white);
+            RefreshComboList(Color.lightBlue);
+        }
+        else
+        {
+            controller.ClearSequence();
             ClearSequenceUI(sequenceContainer);
-            HackController.ClearSequence();
-            
-        }    
-    }
-    public IEnumerator ChangeBackgroundColour(Image background, Color colour, float time)
-    {
-        var originalColour = background.color;
-        colour.a = .5f;
-        background.color = colour;
-        yield return new WaitForSeconds(time);
-
-       background.color = originalColour;
-
-       var partialSquenceColourWthAlpha = Color.yellow;
-       partialSquenceColourWthAlpha.a = .5f;
-
-        if (colour != partialSquenceColourWthAlpha)
-        {
-            //ResetComboList();
+            RefreshComboList(Color.white);
         }
     }
 
-    public IEnumerator ChangeComboListArrowUIColour(string ability)
+    // Stateless: the whole combo list is redrawn from the current sequence
+    void RefreshComboList(Color matchColour)
     {
-        var originalColour = Color.white;
-        if (comboListContainer == null) yield break;
+        string current = controller.CurrentSequence;
 
-        foreach (Transform comboRowTransform in comboListContainer)
+        foreach (Transform t in comboListContainer)
         {
-            if (comboRowTransform == null) continue;
+            var row = t.GetComponent<HackComboRow>();
+            if (row == null) continue;
 
-            var comboRow = comboRowTransform.GetComponent<HackComboRow>();
-            if (comboRow == null || comboRow.AbilityName == null || comboRow.ArrowContainer == null) continue;
+            string seq = row.Sequence;
+            int matched = 0;
+            while (matched < current.Length && matched < seq.Length && seq[matched] == current[matched])
+                matched++;
 
-            var comboListAbilityName = comboRow.AbilityName;
-            var comboListArrows = comboRow.ArrowContainer;
-            if (comboListAbilityName.text.Equals(ability))
+            for (int i = 0; i < seq.Length; i++)
             {
-                comboListAbilityName.color = Color.softBlue;
-                foreach (Transform arrowTransform in comboListArrows)
-                {
-                    //originalColour = arrowTransform.GetComponent<Image>().color;
-                    if (arrowTransform == null) continue;
-
-                    var arrowImage = arrowTransform.GetComponent<Image>();
-                    if (arrowImage != null) arrowImage.color = Color.softBlue;
-                }
-
-                yield return new WaitForSeconds(comboValidSeconds);
-
-                if (comboRowTransform == null || comboListAbilityName == null || comboListArrows == null)
-                    yield break;
-
-                comboListAbilityName.color = originalColour;
-                foreach (Transform arrowTransform in comboListArrows)
-                {
-                    if (arrowTransform == null) continue;
-
-                    var arrowImage = arrowTransform.GetComponent<Image>();
-                    if (arrowImage != null) arrowImage.color = originalColour;
-                }
-
-                yield break;
-            }
-
-        }
-    }
-
-public void ResetComboList()
-{
-    candidateComboRows.Clear();
-
-    foreach (Transform comboRowTransform in comboListContainer)
-    {
-        HackComboRow row = comboRowTransform.GetComponent<HackComboRow>();
-
-        if (row == null) continue;
-
-        foreach (Transform arrow in row.ArrowContainer)
-        {
-            arrow.GetComponent<Image>().color = Color.white;
-        }
-    }
-}
-    public void UpdateComboListHightlight()
-    {
-        string currentSequence = HackController.CurrentSequence;
-        int arrowIndex = currentSequence.Length - 1;
-
-        if (HackController.SequenceLength == 1)
-        {
-            candidateComboRows.Clear();
-            foreach (Transform comboRowTransform in comboListContainer)
-            {
-                HackComboRow row = comboRowTransform.GetComponent<HackComboRow>();
-                if (row != null)
-                {
-                    candidateComboRows.Add(row);
-                }
+                Color c = i < matched ? matchColour
+                        : (i == matched && i < current.Length) ? Color.red
+                        : Color.white;
+                row.HighlightArrow(i, c);
             }
         }
-
-        for (int i = candidateComboRows.Count - 1; i >= 0; i--)
-        {
-            HackComboRow row = candidateComboRows[i];
-            if (row.Sequence.StartsWith(currentSequence, StringComparison.Ordinal))
-            {
-          
-                    
-                row.HighlightArrow(arrowIndex, Color.lightBlue);
-                
-            }
-        
-            else
-            {
-                row.HighlightArrow(arrowIndex, Color.red);
-                candidateComboRows.RemoveAt(i);
-            }
-            if(candidateComboRows.Count == 0)
-            {
-                StartCoroutine(ChangeSequenceArrowUIColour(Color.red, comboInvalidSeconds));
-                StartCoroutine(ChangeBackgroundColour(combosBG,Color.red, comboInvalidSeconds));
-               
-            }
-        }
-    }
-
-     public void UpdateComboListHightlightPartial()
-    {
-        string currentSequence = HackController.CurrentSequence;
-        int arrowIndex = currentSequence.Length - 1;
-        foreach (Transform comboRowTransform in comboListContainer)
-            {
-                HackComboRow row = comboRowTransform.GetComponent<HackComboRow>();
-                if (row != null)
-                {
-                    candidateComboRows.Add(row);
-                }
-            
-        }
-
-        for (int i = candidateComboRows.Count - 1; i >= 0; i--)
-        {
-            HackComboRow row = candidateComboRows[i];
-            if (row.Sequence.StartsWith(currentSequence, StringComparison.Ordinal))
-            {
-          
-                    
-                row.HighlightArrow(arrowIndex, Color.yellow);
-                
-            }
-        
-            else
-            {
-                candidateComboRows.RemoveAt(i);
-            }
-        }
-    }
-    public void ClearSequenceUI(Transform container)
-    {
-        foreach (Transform arrow in container)
-        {
-            Destroy(arrow.gameObject);
-        }
-    }
-
-  
-    string HackInputHandler()
-    {
-        Vector2 direction = Inputs.HackInput;
-
-
-        if (direction == Vector2.zero) return null;
-        if (Mathf.Abs(direction.x) > 0 && Mathf.Abs(direction.y) > 0) return null;
-        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-        {
-            return direction.x > 0 ? ">" : "<";
-        }
-
-        return direction.y > 0 ? "^" : "v";
-
     }
 
     public void ShowComboListUI()
     {
-        candidateComboRows.Clear();
+        var target = controller.currentTarget;
+        if (target == null) return;
 
-        var currentTarget = HackController.currentTarget;
-        if(currentTarget == null) return;
-        foreach (var combo in currentTarget.Data.combinations)
+        foreach (var combo in target.Data.combinations)
         {
-
-            var rowObject = Instantiate(comboRowPrefab,comboListContainer);
-           
-            var row = rowObject.GetComponent<HackComboRow>();
+            var row = Instantiate(comboRowPrefab, comboListContainer).GetComponent<HackComboRow>();
             row.SetSequence(combo.sequence);
             row.AbilityName.text = combo.abilityName;
-            candidateComboRows.Add(row);
-
-            foreach (var sequence in combo.sequence)
-            {
-                AddArrowToContainerUI(sequence.ToString(), row.ArrowContainer);
-            }
+            foreach (char c in combo.sequence) AddArrow(c, row.ArrowContainer);
         }
+        RefreshComboList(Color.white);
     }
-    
+
+    void AddArrow(char dir, Transform container)
+    {
+        int index = "^v<>".IndexOf(dir);
+        if (index < 0) return;
+        Instantiate(arrowIconPrefab, container).GetComponent<Image>().sprite = arrowSprites[index];
+    }
+
+    void TintArrows(Transform container, Color c)
+    {
+        foreach (Transform a in container) a.GetComponent<Image>().color = c;
+    }
+
+    public void ClearSequenceUI(Transform container)
+    {
+        foreach (Transform child in container) Destroy(child.gameObject);
+    }
+
+    char? ReadDirection()
+    {
+        Vector2 d = Inputs.HackInput;
+        if (d.x != 0 && d.y != 0) return null;           // ignore diagonals
+        if (d.x != 0) return d.x > 0 ? '>' : '<';
+        if (d.y != 0) return d.y > 0 ? '^' : 'v';
+        return null;
+    }
 }
