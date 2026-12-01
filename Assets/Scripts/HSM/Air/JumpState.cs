@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class JumpState : AirbourneState
 {
     public JumpState(PlayerStateMachine stateMachine, PlayerController player) : base(stateMachine, player)
@@ -22,9 +20,9 @@ public class JumpState : AirbourneState
             stateMachine.ChangeState(stateMachine.idleState);
             
         }
-        if(player.isGrounded && player.Movement.velocity.y < 0 && player.TargetFndr.isLockedOn)
+        if(player.isGrounded && player.Movement.velocity.y < 0 && player.isMoving)
         {
-            stateMachine.ChangeState(stateMachine.attackState);
+            stateMachine.ChangeState(stateMachine.moveState);
             
         }
     }

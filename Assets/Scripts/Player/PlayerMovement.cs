@@ -28,7 +28,6 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Jump/Air")]
     [SerializeField] float jumpHeight = 2f;
-    [SerializeField] float aircontrol = 0.5f;
     const float GRAVITY = -9.81f * 2;
 
   
@@ -47,6 +46,7 @@ public class PlayerMovement : MonoBehaviour
     public Vector3 DesiredDirection;
     public Vector3 inputDirection;
     public bool isDodging;
+    public float aircontrol = 0.5f;
     
     
     void Start()
@@ -134,7 +134,7 @@ public class PlayerMovement : MonoBehaviour
     public void HandleAirbourneMovement()
     {
         HandleSpeed();
-        aircontrol = isOnSteepSlope ? aircontrol : 0f;
+        //aircontrol = isO nSteepSlope ? aircontrol : 0f;
         var current = new Vector3(velocity.x, 0, velocity.z);
         var target = DesiredDirection * currentSpeed;
         var result = Vector3.MoveTowards(current, target, aircontrol * Time.deltaTime);

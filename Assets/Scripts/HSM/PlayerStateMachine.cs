@@ -6,16 +6,16 @@ public class PlayerStateMachine : MonoBehaviour
     private PlayerController player;
     PlayerState pending;
 
-    public IdleState idleState;
+    [System.NonSerialized] public IdleState idleState;
     public MoveState moveState;
     public GroundedState groundedState;
     public AirbourneState airbourneState;
     public FallState fallState;
     public JumpState jumpState;
     public SlopeState slopeState;
-    public AttackState attackState;
     public DodgeState dodgeState;
     public HackState hackState;
+    public AttackState attackState;
 
     
     private void Awake()
@@ -29,9 +29,9 @@ public class PlayerStateMachine : MonoBehaviour
         fallState = new FallState(this, player);
         jumpState = new JumpState(this, player);
         slopeState = new SlopeState(this, player);
-        attackState = new AttackState(this, player);
         dodgeState = new DodgeState(this, player);
         hackState = new HackState(this, player);
+        attackState = new AttackState(this, player);
     }
 
     private void Start()

@@ -1376,24 +1376,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   playerGrounded: {fileID: 836613792}
-  velocity: {x: 0, y: 0, z: 0}
-  DesiredDirection: {x: 0, y: 0, z: 0}
-  groundGravity: -2
-  inputDirection: {x: 0, y: 0, z: 0}
   maxSpeed: 5
-  rotationSpeed: 300
-  airRotationSpeed: 54
-  rotationAcceleration: 1000
-  currentRotationSpeed: 0
   acceleration: 20
   deceleration: 10
-  currentSpeed: 0
+  rotationSpeed: 300
+  airRotationSpeed: 54
+  groundGravity: -2
   jumpHeight: 2
   aircontrol: 100
-  slideSpeed: 10
+  currentSpeed: 0
+  slideSpeed: 7
+  slopeSteerSpeed: 2.5
+  slopeAcceleration: 30
   dodgeSpeed: 10
-  backStepSpeed: 3
   dodgeDuration: 0.5
+  velocity: {x: 0, y: 0, z: 0}
+  DesiredDirection: {x: 0, y: 0, z: 0}
+  inputDirection: {x: 0, y: 0, z: 0}
   isDodging: 0
 --- !u!114 &836613792
 MonoBehaviour:

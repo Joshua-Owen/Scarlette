@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public class IdleState : GroundedState
 {
     public IdleState(PlayerStateMachine stateMachine, PlayerController player) : base(stateMachine, player)
@@ -22,13 +24,16 @@ public class IdleState : GroundedState
         
         if(player.isOnSlope) 
         { 
-            stateMachine.ChangeState(stateMachine.slopeState); 
-            return;
+            Go(stateMachine.slopeState); 
         }
-
+        
         if (player.isMoving)
         {
-            stateMachine.ChangeState(stateMachine.moveState);
+            Go(stateMachine.moveState);
+        }
+        if(player.Inputs.attackInput)
+        {
+            Go(stateMachine.attackState);
             return;
         }
 

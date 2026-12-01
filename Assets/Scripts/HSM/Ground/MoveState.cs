@@ -24,13 +24,16 @@ public class MoveState : GroundedState
 
         if(player.isOnSlope) 
         { 
-            stateMachine.ChangeState(stateMachine.slopeState); 
-            return;
+            Go(stateMachine.slopeState); 
         }
 
         if (player.Movement.currentSpeed == 0)
         {
-            stateMachine.ChangeState(stateMachine.idleState);
+           Go(stateMachine.idleState);
+        }
+         if(player.Inputs.attackInput)
+        {
+            Go(stateMachine.attackState);
             return;
         }
        

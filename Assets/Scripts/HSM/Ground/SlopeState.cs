@@ -3,7 +3,9 @@ public class SlopeState : GroundedState
     public SlopeState(PlayerStateMachine stateMachine, PlayerController player) : base(stateMachine, player)
     {
     }
-
+    public override void Enter()
+    {
+    }
     public override void Update()
     {
         base.Update();
@@ -15,5 +17,10 @@ public class SlopeState : GroundedState
         {
             Go(stateMachine.idleState);
         }
+    }
+
+    public override void Exit()
+    {
+        
     }
 }

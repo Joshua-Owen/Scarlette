@@ -19,6 +19,9 @@ public class PlayerController : MonoBehaviour
     public TargetFinder TargetFndr => targetFinder;
     [SerializeField] PlayerAnim playerAnim;
     public PlayerAnim Anim => playerAnim;
+    [SerializeField] PlayerCombat playerCombat;
+    public PlayerCombat Combat => playerCombat;
+    
     public bool isGrounded;
     public bool isMoving;
     public bool isNotMoving;

@@ -1,8 +1,8 @@
-using UnityEngine;
+
+using  UnityEngine;
 
 public class AttackState : GroundedState
 {
-    
     public AttackState(PlayerStateMachine stateMachine, PlayerController player) : base(stateMachine, player)
     {
     }
@@ -10,41 +10,37 @@ public class AttackState : GroundedState
     public override void Enter()
     {
         base.Enter();
-        player.Anim.animator.CrossFade("Attack Movement", 0.1f);
+        PlayCurrentAttack();
+        player.Combat.StartCombo();
     }
+
     public override void Update()
     {
         base.Update();
-        player.Move();
-        player.Movement.HandleRotation();
-       
-        
 
-        if(!player.TargetFndr.isLockedOn && player.Movement.currentSpeed == 0)
+        player.Movement.HandleIdleMovement();
+        var combat = player.Combat;
+        combat.Tick(player.Inputs.attackInput);
+
+        if( combat.attackBuffered && combat.CanChain && combat.HasNextAttack)
         {
-            stateMachine.ChangeState(stateMachine.idleState);
+            combat.NextAttack();
+            PlayCurrentAttack();
             return;
-        }
-        if(!player.TargetFndr.isLockedOn && player.isMoving)
+        }    
+
+        if (combat.IsFinished)
         {
-            stateMachine.ChangeState(stateMachine.moveState);
-            return;
+         
+            Go(player.isMoving ? stateMachine.moveState : stateMachine.idleState);
         }
-        if (player.Inputs.DodgePressed)
-        {
-            stateMachine.ChangeState(stateMachine.dodgeState);
-            return;
-        }
-        if(player.Inputs.JumpPressed)
-        {
-            stateMachine.ChangeState(stateMachine.jumpState);
-            return;
-        }
-        
     }
 
-    public override void Exit()
+    void PlayCurrentAttack()
     {
-        base.Exit();
+        Debug.Log($"animation = {player.Combat.Current.animationState}");
+        player.Anim.animator.CrossFade(player.Combat.Current.animationState, 0.05f);
     }
+
+
 }
