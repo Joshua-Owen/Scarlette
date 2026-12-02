@@ -1262,6 +1262,7 @@ GameObject:
   - component: {fileID: 836613792}
   - component: {fileID: 836613793}
   - component: {fileID: 836613794}
+  - component: {fileID: 836613795}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1302,6 +1303,7 @@ MonoBehaviour:
   playerHackController: {fileID: 836613794}
   targetFinder: {fileID: 330585548}
   playerAnim: {fileID: 836613793}
+  playerCombat: {fileID: 836613795}
   isGrounded: 0
   isMoving: 0
   isNotMoving: 0
@@ -1383,7 +1385,6 @@ MonoBehaviour:
   airRotationSpeed: 54
   groundGravity: -2
   jumpHeight: 2
-  aircontrol: 100
   currentSpeed: 0
   slideSpeed: 7
   slopeSteerSpeed: 2.5
@@ -1394,6 +1395,7 @@ MonoBehaviour:
   DesiredDirection: {x: 0, y: 0, z: 0}
   inputDirection: {x: 0, y: 0, z: 0}
   isDodging: 0
+  aircontrol: 100
 --- !u!114 &836613792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1446,6 +1448,22 @@ MonoBehaviour:
   player: {fileID: 836613787}
   inputTimeLimit: 2.5
   currentTarget: {fileID: 0}
+--- !u!114 &836613795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 836613785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 036b48aef0f14dc4bbe1eab7b77a7dae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
+  lightCombo:
+  - {fileID: 11400000, guid: 38907a5085a8b914aa747e61d6b07124, type: 2}
+  - {fileID: 11400000, guid: 4a7e32eb9df367d4a85298177c8a6c4c, type: 2}
+  - {fileID: 11400000, guid: 59b6a0e4194926d48910f0f4b2579323, type: 2}
 --- !u!1 &869232175
 GameObject:
   m_ObjectHideFlags: 0

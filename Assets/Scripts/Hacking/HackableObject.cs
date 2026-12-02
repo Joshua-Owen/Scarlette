@@ -6,6 +6,9 @@ public class HackableObject : MonoBehaviour
 
     [SerializeField] HackData hackData;
     public HackData Data => hackData;
+    [SerializeField] TargetFinder targetFinder;
+    public TargetFinder TargetFndr => targetFinder;
+
 
 
     public void ExecuteAbility(string abilityName)

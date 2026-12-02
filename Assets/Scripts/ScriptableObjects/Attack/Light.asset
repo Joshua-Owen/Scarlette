@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 607e180d17794b54e9f8a37358638b6d, type: 3}
-  m_Name: Medium
+  m_Name: Light
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
-  animationTrigger: 
+  animationState: {fileID: 7400000, guid: 26157079d68eae54c90889c28daaf5c0, type: 2}
   damage: 10
   staggerDamage: 5
   canBeParried: 1

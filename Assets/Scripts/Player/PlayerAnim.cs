@@ -29,8 +29,9 @@ public class PlayerAnim : MonoBehaviour
         animator.SetFloat("velocityZ", moveDirection.z);
         
         isJumping = Controller.isJumping;
+        
         animator.SetBool("isJumping", isJumping);
-
+        animator.SetBool("lockOn", Controller.TargetFndr.currentTarget);
 
     }
 }

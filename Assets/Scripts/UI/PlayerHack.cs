@@ -8,9 +8,9 @@ public class PlayerHack : MonoBehaviour
 {
     [SerializeField] PlayerInputs playerInputs;
     [SerializeField] PlayerHackController controller;
+    
     public PlayerInputs Inputs => playerInputs;
     public PlayerHackController HackController => controller;
-
     public GameObject HackUI;
     public Slider timerBar;
     public Transform sequenceContainer, comboListContainer;
@@ -61,7 +61,8 @@ public class PlayerHack : MonoBehaviour
         if (ability != null)
         {
             controller.currentTarget.ExecuteAbility(ability);
-            ShowResult(HackResult.Valid);
+            ShowResult(HackResult.Valid); 
+            
         }
         else
         {

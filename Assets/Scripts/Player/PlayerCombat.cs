@@ -7,8 +7,8 @@ public class PlayerCombat : MonoBehaviour
     public bool attackBuffered { get; private set;}
 
     public AttackData Current => lightCombo[comboIndex];
-    public bool IsFinished => attackTimer >= Current.duration;
-    public bool CanChain => attackTimer >= Current.comboWindowStart;
+    public bool IsFinished => attackTimer >= Current.animationState.length;
+    public bool inChainWindow => attackTimer >= Current.animationState.length * .8;
     public bool HasNextAttack => comboIndex < lightCombo.Length - 1;
     
     [SerializeField] AttackData[] lightCombo;
@@ -20,8 +20,9 @@ public class PlayerCombat : MonoBehaviour
     }
     public void NextAttack()
     {
-        comboIndex++;
-        BeginAttack();
+       comboIndex++;
+        Debug.Log($"combo index: {comboIndex}");
+               BeginAttack();
     }
     void BeginAttack()
     {

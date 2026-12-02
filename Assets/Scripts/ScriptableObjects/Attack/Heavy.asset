@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 607e180d17794b54e9f8a37358638b6d, type: 3}
   m_Name: Heavy
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
-  animationTrigger: 
+  animationState: {fileID: 7400000, guid: eab4e6c584d036544a91ec81bcd9b97c, type: 2}
   damage: 10
   staggerDamage: 5
-  canBeParried: 1
+  canBeParried: 0
   comboWindowStart: 0.4
   duration: 0.6

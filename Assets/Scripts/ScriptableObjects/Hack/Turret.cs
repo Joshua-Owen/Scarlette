@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
  
-public class Turret : MonoBehaviour
+public class Turret : HackableObject
 {
     [SerializeField] GameObject turret;
     List<HackCombination> combinations;

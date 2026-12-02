@@ -89,6 +89,7 @@ public class PlayerMovement : MonoBehaviour
         if (targetFinder.currentTarget)
         {
             facing = targetFinder.currentTarget.position - transform.position;
+            DesiredDirection = Vector3.zero;
         }
 
         facing.y = 0;

@@ -30,7 +30,7 @@ public class PlayerInputs : MonoBehaviour
         hackAction = InputSystem.actions.FindAction("Hack");
         hackInputAction = InputSystem.actions.FindAction("HackInput");
         attackAction = InputSystem.actions.FindAction("Attack");
-        HackConfirmAction = InputSystem.actions.FindAction("Attack");
+        HackConfirmAction = InputSystem.actions.FindAction("HackConfirm");
 
         moveAction?.Enable();
         JumpAction?.Enable();

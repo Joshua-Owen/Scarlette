@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "AttackData", menuName = "Combat/AttackData")]
 public class AttackData : ScriptableObject
 {
-    public string animationState;
+    public AnimationClip animationState;
     public float damage = 10f;
     public float staggerDamage = 5f;
     public bool canBeParried = true;
