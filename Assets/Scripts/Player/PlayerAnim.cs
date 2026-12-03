@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -11,6 +12,13 @@ public class PlayerAnim : MonoBehaviour
 
     [SerializeField] PlayerController playerController;
     public PlayerController Controller => playerController;
+    [SerializeField] Hitbox weaponHitBox;
+    [SerializeField] PlayerCombat combat;
+
+    [SerializeField, Min(0f)] private float weaponOutTimeAfterAttack = 2f;
+    [SerializeField] GameObject SwordObject;
+    private bool isHandlingAttackAnimationLayer;
+
     public float currentSpeed;
     public bool isJumping;
     public Vector3 moveDirection;
@@ -33,5 +41,48 @@ public class PlayerAnim : MonoBehaviour
         animator.SetBool("isJumping", isJumping);
         animator.SetBool("lockOn", Controller.TargetFndr.currentTarget);
 
+        if (playerController.PlayerSM.currentState == playerController.PlayerSM.attackState && !isHandlingAttackAnimationLayer)
+        {
+            isHandlingAttackAnimationLayer = true;
+            StartCoroutine(HandleAttackAnimationLayer());
+        }
     }
+
+     private IEnumerator HandleAttackAnimationLayer()
+    {
+        animator.SetLayerWeight(1, 1);
+        SwordObject.SetActive(true);
+
+        float transitionTime = 1f;
+        float elapsed = 0f;
+        while (elapsed < weaponOutTimeAfterAttack)
+        {
+            if (playerController.PlayerSM.currentState == playerController.PlayerSM.attackState)
+            {
+                elapsed = 0f;
+            }
+            else
+            {
+                elapsed += Time.deltaTime;
+            }
+
+            yield return null;
+        }
+        while (transitionTime >= 0)
+        {
+            transitionTime -= Time.deltaTime * 2;
+            animator.SetLayerWeight(1, Mathf.Clamp01(transitionTime));
+
+            yield return null;
+            
+        }
+        animator.SetLayerWeight(1, 0f);
+        SwordObject.SetActive(false);
+        isHandlingAttackAnimationLayer = false;
+    }
+    public void HitboxOpen() => weaponHitBox.Open(combat.Current);
+    public void HitboxClose() => weaponHitBox.Close();
+
+
+
 }
