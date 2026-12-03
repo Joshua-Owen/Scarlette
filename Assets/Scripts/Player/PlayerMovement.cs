@@ -81,16 +81,22 @@ public class PlayerMovement : MonoBehaviour
         return Vector3.ClampMagnitude(right * move.x + forward * move.y, 1f);
     }
 
-
     public void HandleRotation()
     {
-        var facing = DesiredDirection;
-
-        if (targetFinder.currentTarget)
+        Vector3 facing; 
+  
+        bool LockedOn = targetFinder.currentTarget && targetFinder.isLockedOn;
+        if (targetFinder.wasLockedOn && !LockedOn)
         {
-            facing = targetFinder.currentTarget.position - transform.position;
             DesiredDirection = Vector3.zero;
         }
+        targetFinder.wasLockedOn = LockedOn;
+       
+        
+            facing = LockedOn ? 
+                targetFinder.currentTarget.position - transform.position
+                : DesiredDirection;
+        
 
         facing.y = 0;
         if (facing.sqrMagnitude < 0.0001f) return;
