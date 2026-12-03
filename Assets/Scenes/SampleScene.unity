@@ -131,7 +131,6 @@ GameObject:
   - component: {fileID: 7378835}
   - component: {fileID: 7378834}
   - component: {fileID: 7378833}
-  - component: {fileID: 7378837}
   - component: {fileID: 7378838}
   m_Layer: 7
   m_Name: Door
@@ -233,19 +232,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7378837
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7378832}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56fc32509e326f9408d2ed87552723c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HackableObject
-  hackData: {fileID: 11400000, guid: 9aa0ef1157175c249bf3547fc20302e2, type: 2}
 --- !u!114 &7378838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,6 +244,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2163a54f4b058b4eaba06c4e8c348b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  hackData: {fileID: 11400000, guid: 9aa0ef1157175c249bf3547fc20302e2, type: 2}
+  targetFinder: {fileID: 330585548}
   door: {fileID: 7378836}
   openDistance: 2
   openSpeed: 2
@@ -1304,6 +1292,7 @@ MonoBehaviour:
   targetFinder: {fileID: 330585548}
   playerAnim: {fileID: 836613793}
   playerCombat: {fileID: 836613795}
+  weaponOutTimeAfterAttack: 2
   isGrounded: 0
   isMoving: 0
   isNotMoving: 0
@@ -2953,7 +2942,6 @@ GameObject:
   - component: {fileID: 2087923435}
   - component: {fileID: 2087923434}
   - component: {fileID: 2087923433}
-  - component: {fileID: 2087923437}
   - component: {fileID: 2087923438}
   m_Layer: 7
   m_Name: Turret
@@ -3058,19 +3046,6 @@ Transform:
   - {fileID: 307901340}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2087923437
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2087923432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56fc32509e326f9408d2ed87552723c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HackableObject
-  hackData: {fileID: 11400000, guid: d0095e298e2571643a8e899dd3138a08, type: 2}
 --- !u!114 &2087923438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3083,6 +3058,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a45b8de1e08c41469ac88b1058dbb6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  hackData: {fileID: 11400000, guid: 9aa0ef1157175c249bf3547fc20302e2, type: 2}
+  targetFinder: {fileID: 330585548}
   turret: {fileID: 2087923432}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
