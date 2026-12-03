@@ -178,22 +178,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void HandleDodge()
     {
-        Vector2 moveInput = input.MoveInput;
-        dodgeTimer += Time.deltaTime;
-        dodgeDirection.y = -99f;
-        //cc.Move(dodgeDirection * dodgeSpeed * Time.deltaTime);
-
         
-        velocity.x = dodgeDirection.x * dodgeSpeed;
-        velocity.z = dodgeDirection.z * dodgeSpeed;
-
-        if(dodgeTimer >= dodgeDuration)
-        {
-            playerGrounded.distanceToGround -= 0.5f; 
-            isDodging = false;
-            dodgeDirection.y = groundGravity;
-            velocity = Vector3.zero;
-        }
 
         dodgeTimer += Time.deltaTime;
         velocity.x = dodgeDirection.x * dodgeSpeed;

@@ -20,9 +20,9 @@ public class DodgeState : GroundedState
             stateMachine.ChangeState(stateMachine.lockOnState);
             return;
         }*/
-        if(!player.Movement.isDodging && !player.TargetFndr.isLockedOn)
+        if(!player.Movement.isDodging)
         {
-            stateMachine.ChangeState(stateMachine.idleState);
+           Go(stateMachine.idleState);
             return;
         }
     }
