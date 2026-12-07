@@ -29,7 +29,7 @@ public class Hitbox : MonoBehaviour
         if (!other.TryGetComponent(out Hurtbox hurtbox)) return;
         if (hurtbox.Owner == ownHealth) return;
         if(!alreadyHit.Add(hurtbox)) return;
-
+        Debug.Log("Hurtbox found");
         hurtbox.ReceiveHit(currentAttack);
     }
 }

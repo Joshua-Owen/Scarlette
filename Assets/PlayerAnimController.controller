@@ -194,7 +194,7 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 3eefc40c20889924dbe0c1d3cf79a055, type: 2}
+    m_Motion: {fileID: 7400000, guid: 383b681ef1f0b8c42b68862e42b39757, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -328,7 +328,7 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 3eefc40c20889924dbe0c1d3cf79a055, type: 2}
+    m_Motion: {fileID: 7400000, guid: 383b681ef1f0b8c42b68862e42b39757, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1

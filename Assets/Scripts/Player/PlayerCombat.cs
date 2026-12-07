@@ -21,7 +21,7 @@ public class PlayerCombat : MonoBehaviour
     public void NextAttack()
     {
        comboIndex++;
-        Debug.Log($"combo index: {comboIndex}");
+        //Debug.Log($"combo index: {comboIndex}");
                BeginAttack();
     }
     void BeginAttack()

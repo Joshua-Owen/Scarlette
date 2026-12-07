@@ -38,7 +38,7 @@ public class AttackState : GroundedState
 
     void PlayCurrentAttack()
     {
-        Debug.Log($"animation = {player.Combat.Current.animationState}");
+        //Debug.Log($"animation = {player.Combat.Current.animationState}");
         player.Anim.animator.CrossFade(player.Combat.Current.animationState.name, 0.05f,1);
     }
 

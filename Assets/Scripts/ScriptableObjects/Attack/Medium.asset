@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Medium
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   animationState: {fileID: 7400000, guid: 033c46a04025cbe42b2c29b8f6a95176, type: 2}
-  damage: 10
+  damage: 12
   staggerDamage: 5
   canBeParried: 1
   comboWindowStart: 0.4

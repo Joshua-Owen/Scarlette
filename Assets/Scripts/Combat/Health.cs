@@ -14,11 +14,12 @@ public class Health : MonoBehaviour
     
     public void TakeDamage(float amount)
     {
-        if(CurrentHealth < 0f) return;
+        if(CurrentHealth <= 0f) return;
 
         CurrentHealth -= amount;
 
         Damaged?.Invoke(amount);
         if (CurrentHealth <= 0f) Died?.Invoke();
+        Debug.Log($"current health is {CurrentHealth}");
     }
 }
