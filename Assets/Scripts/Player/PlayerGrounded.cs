@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerGrounded :MonoBehaviour
 {
     public bool IsGrounded {get; private set;}
-    public RaycastHit groundHit;
+    [System.NonSerialized] public RaycastHit groundHit;
     public float distanceToGround = 1;
     [SerializeField] float groundCheckRadius = 0.2f;
     [SerializeField] LayerMask groundLayer;

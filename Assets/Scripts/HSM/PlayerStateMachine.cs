@@ -2,19 +2,22 @@ using UnityEngine;
 
 public class PlayerStateMachine : MonoBehaviour
 {
-    public PlayerState currentState;
+    [System.NonSerialized] public PlayerState currentState;
     private PlayerController player;
+    PlayerState pending;
 
-    public IdleState idleState;
-    public MoveState moveState;
-    public GroundedState groundedState;
-    public AirbourneState airbourneState;
-    public FallState fallState;
-    public JumpState jumpState;
-    public SlopeState slopeState;
-    public AttackState attackState;
-    public DodgeState dodgeState;
-    public HackState hackState;
+    [System.NonSerialized] public IdleState idleState;
+    [System.NonSerialized] public MoveState moveState;
+    [System.NonSerialized] public GroundedState groundedState;
+    [System.NonSerialized] public AirbourneState airbourneState;
+    [System.NonSerialized] public FallState fallState;
+    [System.NonSerialized] public JumpState jumpState;
+    [System.NonSerialized] public SlopeState slopeState;
+    [System.NonSerialized] public DodgeState dodgeState;
+    [System.NonSerialized] public HackState hackState;
+    [System.NonSerialized] public AttackState attackState;
+
+    
     private void Awake()
     {
         player =  GetComponent<PlayerController>();
@@ -26,9 +29,9 @@ public class PlayerStateMachine : MonoBehaviour
         fallState = new FallState(this, player);
         jumpState = new JumpState(this, player);
         slopeState = new SlopeState(this, player);
-        attackState = new AttackState(this, player);
         dodgeState = new DodgeState(this, player);
         hackState = new HackState(this, player);
+        attackState = new AttackState(this, player);
     }
 
     private void Start()
@@ -36,9 +39,16 @@ public class PlayerStateMachine : MonoBehaviour
         ChangeState(idleState);
     }
 
+    public void RequestState(PlayerState s) => pending ??= s;
+    
     private void Update()
     {
         currentState?.Update();
+        if (pending != null) 
+        {
+            var s = pending; pending = null; 
+            ChangeState(s); 
+        }
     }
 
     public void ChangeState(PlayerState nextState)

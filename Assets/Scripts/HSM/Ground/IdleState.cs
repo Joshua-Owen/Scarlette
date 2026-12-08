@@ -18,46 +18,25 @@ public class IdleState : GroundedState
         base.Update();
         player.Movement.HandleIdleMovement();
         //Debug.Log("Updating Idle");
+        
+        if(TryGroundedTransitions()) return;
+
+        
+        if(player.isOnSlope) 
+        { 
+            Go(stateMachine.slopeState); 
+        }
+        
         if (player.isMoving)
         {
-            stateMachine.ChangeState(stateMachine.moveState);
+            Go(stateMachine.moveState);
+        }
+        if(player.Inputs.attackInput)
+        {
+            Go(stateMachine.attackState);
             return;
         }
-        if(player.Inputs.JumpPressed)
-        {
-            stateMachine.ChangeState(stateMachine.jumpState);
-            return;
-        }
-        if (!player.Grounded.IsGrounded)
-        {
-           stateMachine.ChangeState(stateMachine.fallState);
-           return;
-        }
-        if (player.isOnSlope)
-        {
-            stateMachine.ChangeState(stateMachine.slopeState);
-            return;
-        }
-        /*if(player.TargetFndr.isLockedOn)
-        {
-            stateMachine.ChangeState(stateMachine.attackState);
-            return;
-        }*/
-        if (player.Inputs.DodgePressed)
-        {
-            stateMachine.ChangeState(stateMachine.dodgeState);
-            
-        }
-        if(player.Inputs.HackPressed && player.TargetFndr.isLockedOn)
-        {
-            Transform target = player.TargetFndr.currentTarget;
 
-            if(target != null && target.GetComponent<HackableObject>() != null )
-            {
-                stateMachine.ChangeState(stateMachine.hackState);
-                return;
-            }
-        }
     }
 
     public override void Exit()

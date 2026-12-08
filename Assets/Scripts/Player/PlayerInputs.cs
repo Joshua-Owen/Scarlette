@@ -20,17 +20,17 @@ public class PlayerInputs : MonoBehaviour
     public bool attackInput { get; private set;}
     void Start()
     {
-        moveAction = InputSystem.actions.FindAction("Move");
-        JumpAction = InputSystem.actions.FindAction("Jump");
-        lookAction = InputSystem.actions.FindAction("Look");
-        lockOnAction = InputSystem.actions.FindAction("LockOn");
-        switchTargetLeftAction = InputSystem.actions.FindAction("SwitchTargetLeft");
-        switchTargetRightAction = InputSystem.actions.FindAction("SwitchTargetRight");
-        dodgeAction = InputSystem.actions.FindAction("Dodge");
-        hackAction = InputSystem.actions.FindAction("Hack");
-        hackInputAction = InputSystem.actions.FindAction("HackInput");
-        attackAction = InputSystem.actions.FindAction("Attack");
-        HackConfirmAction = InputSystem.actions.FindAction("Attack");
+        moveAction = InputSystem.actions.FindAction("Player/Move");
+        JumpAction = InputSystem.actions.FindAction("Player/Jump");
+        lookAction = InputSystem.actions.FindAction("Player/Look");
+        lockOnAction = InputSystem.actions.FindAction("Target/LockOn");
+        switchTargetLeftAction = InputSystem.actions.FindAction("Target/SwitchTargetLeft");
+        switchTargetRightAction = InputSystem.actions.FindAction("Target/SwitchTargetRight");
+        dodgeAction = InputSystem.actions.FindAction("Player/Dodge");
+        hackAction = InputSystem.actions.FindAction("Hack/Hack");
+        hackInputAction = InputSystem.actions.FindAction("Hack/HackInput");
+        attackAction = InputSystem.actions.FindAction("Player/Attack");
+        HackConfirmAction = InputSystem.actions.FindAction("Hack/HackConfirm");
 
         moveAction?.Enable();
         JumpAction?.Enable();

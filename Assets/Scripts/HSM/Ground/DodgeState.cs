@@ -15,14 +15,14 @@ public class DodgeState : GroundedState
     {
         base.Update();
         player.Dodge();
-        if(!player.Movement.isDodging && player.TargetFndr.isLockedOn)
+        /*if(!player.Movement.isDodging && player.TargetFndr.isLockedOn)
         {
-            stateMachine.ChangeState(stateMachine.attackState);
+            stateMachine.ChangeState(stateMachine.lockOnState);
             return;
-        }
-        if(!player.Movement.isDodging && !player.TargetFndr.isLockedOn)
+        }*/
+        if(!player.Movement.isDodging)
         {
-            stateMachine.ChangeState(stateMachine.idleState);
+           Go(stateMachine.idleState);
             return;
         }
     }

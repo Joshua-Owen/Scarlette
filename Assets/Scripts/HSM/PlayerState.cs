@@ -1,7 +1,3 @@
-using JetBrains.Annotations;
-using Unity.VisualScripting;
-using UnityEngine;
-
 // abstract makes a base template
 public abstract class PlayerState
 {

@@ -1,6 +1,8 @@
 
 using System.Collections.Generic;
+using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 public class TargetFinder : MonoBehaviour
@@ -17,7 +19,7 @@ public class TargetFinder : MonoBehaviour
 
     public Transform currentTarget;
     //float currentTargetDistanceSqr;
-
+    public bool wasLockedOn;
     [Header("Obstruction")]
     [SerializeField] float maxObstructionTime;
     float currentObstructionTime;
@@ -27,8 +29,7 @@ public class TargetFinder : MonoBehaviour
     [SerializeField]GameObject lockOnIndicator;
     [SerializeField] RectTransform canvasRect;
     public bool canSwitchTargets = true;
-
-    void Update()
+      void Update()
     {
         HandleLockOnStatus();
         HandleCurrentTarget();
@@ -49,7 +50,7 @@ public class TargetFinder : MonoBehaviour
         else
         {
             lockOnIndicator.SetActive(true);
-            
+            TargetHackable();
             var screenPosition = Camera.main.WorldToScreenPoint(currentTarget.position);
             if (screenPosition.z > 0)
             {
@@ -58,7 +59,17 @@ public class TargetFinder : MonoBehaviour
         
         }
     }
-
+    void TargetHackable()
+    {
+        if(currentTarget.tag == "Hackable")
+        {
+            lockOnIndicator.GetComponent<RawImage>().color = Color.cornflowerBlue;
+        }
+        else
+        {
+            lockOnIndicator.GetComponent<RawImage>().color = Color.white;
+        }
+    }
 
     private void HandleSwitchTargetInput()
     {
@@ -106,7 +117,7 @@ public class TargetFinder : MonoBehaviour
         
         var obstructionCheck = Physics.Raycast(cameraTransfrom.position, directionToTarget.normalized, out hit , directionToTarget.magnitude);
         
-        if (obstructionCheck && !hit.collider.tag.Equals("Enemy") && !hit.collider.tag.Equals("Player"))
+        if (obstructionCheck && !(hit.collider.tag.Equals("Enemy")|| hit.collider.tag.Equals("Hackable")) && !hit.collider.tag.Equals("Player"))
         {
             //if a child of the target has a collider then it ignores it
             if(hit.collider.gameObject.GetComponentInChildren<Collider>()) return;
@@ -196,7 +207,7 @@ public class TargetFinder : MonoBehaviour
                 //stops enemies behind walls being pick up
                 var obstructionCheck = Physics.Raycast(transform.position, targetDirection,out hit , rangeRadius * 2f);
                
-                if (obstructionCheck && hit.collider.tag.Equals("Enemy"))
+                if (obstructionCheck && (hit.collider.tag.Equals("Enemy")|| hit.collider.tag.Equals("Hackable")))
                 {
                     
 
@@ -225,7 +236,6 @@ public class TargetFinder : MonoBehaviour
     Transform FindClosestTarget()
     {
         
-        Debug.Log("beep boop");
         RemoveDestroyedTargets();
         if(targetList.Count <= 0)
         {

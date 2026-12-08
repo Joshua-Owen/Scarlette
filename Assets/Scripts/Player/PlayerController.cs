@@ -1,5 +1,8 @@
+using System.Collections;
+using System.Reflection.Metadata;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class PlayerController : MonoBehaviour
 {
@@ -20,6 +23,9 @@ public class PlayerController : MonoBehaviour
     public TargetFinder TargetFndr => targetFinder;
     [SerializeField] PlayerAnim playerAnim;
     public PlayerAnim Anim => playerAnim;
+    [SerializeField] PlayerCombat playerCombat;
+    public PlayerCombat Combat => playerCombat;
+    
     public bool isGrounded;
     public bool isMoving;
     public bool isNotMoving;
@@ -39,7 +45,10 @@ public class PlayerController : MonoBehaviour
         isOnSlope = Grounded.IsOnSteepSlope;
         isGrounded = Grounded.IsGrounded;
         isJumping = PlayerSM.currentState == PlayerSM.jumpState ? true : false;   
-        cc.Move(Movement.velocity * Time.deltaTime);
+        
+        if(isMoving) cc.Move(Movement.velocity * Time.deltaTime);
+
+
     }
 
     public void Move()
@@ -59,7 +68,7 @@ public class PlayerController : MonoBehaviour
             Movement.HandleDodge();
         }
     }
-
+    
     public void Gravity()
     {
        // playerMovement.HandleGravity();

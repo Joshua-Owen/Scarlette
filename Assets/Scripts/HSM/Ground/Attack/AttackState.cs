@@ -1,8 +1,9 @@
-using UnityEngine;
+
+using NUnit.Framework;
+using  UnityEngine;
 
 public class AttackState : GroundedState
 {
-    
     public AttackState(PlayerStateMachine stateMachine, PlayerController player) : base(stateMachine, player)
     {
     }
@@ -10,41 +11,47 @@ public class AttackState : GroundedState
     public override void Enter()
     {
         base.Enter();
-        player.Anim.animator.CrossFade("Attack Movement", 0.1f);
+        player.Combat.StartCombo();
+            player.Movement.FaceAttackDirection();
+        PlayCurrentAttack();
     }
+
     public override void Update()
     {
         base.Update();
-        player.Move();
-        player.Movement.HandleRotation();
-       
-        
+        player.Movement.HandleIdleMovement();
+        player.Movement.HandleMovementSetUp();
+        if (player.Combat.attackTimer < 0.15f)
+        {
+            player.Movement.HandleRotation(1200f);
+            
+        }
+        var combat = player.Combat;
+        combat.Tick(player.Inputs.attackInput);
 
-        if(!player.TargetFndr.isLockedOn && player.Movement.currentSpeed == 0)
+        if( combat.attackBuffered && combat.inChainWindow && combat.HasNextAttack)
         {
-            stateMachine.ChangeState(stateMachine.idleState);
+            combat.NextAttack();
+            PlayCurrentAttack();
             return;
-        }
-        if(!player.TargetFndr.isLockedOn && player.isMoving)
+        }  
+        if (combat.IsFinished)
         {
-            stateMachine.ChangeState(stateMachine.moveState);
-            return;
+         
+            Go(player.isMoving ? stateMachine.moveState : stateMachine.idleState);
         }
-        if (player.Inputs.DodgePressed)
-        {
-            stateMachine.ChangeState(stateMachine.dodgeState);
-            return;
-        }
-        if(player.Inputs.JumpPressed)
-        {
-            stateMachine.ChangeState(stateMachine.jumpState);
-            return;
-        }
-        
+      
     }
 
+    void PlayCurrentAttack()
+    {
+        //Debug.Log($"animation = {player.Combat.Current.animationState}");
+        player.Anim.animator.CrossFade(player.Combat.Current.animationState.name, 0.05f,1);
+    }
     public override void Exit()
     {
         base.Exit();
+        player.Anim.HitboxClose();
     }
+
 }

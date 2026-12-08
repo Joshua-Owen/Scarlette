@@ -1,132 +1,63 @@
-using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using UnityEngine;
-using UnityEngine.UI;
-
 
 public class PlayerHackController : MonoBehaviour
 {
     [SerializeField] PlayerController player;
-
-    public bool hasMatch;
-
     public float inputTimeLimit = 5f;
-    public float inputTimer;
+    public HackableObject currentTarget;
 
-    public Slider timerBar;
-    [SerializeField] List<string> playerSequence = new List<string>();
-    public int SequenceLength => playerSequence.Count;
+    readonly StringBuilder sequence = new StringBuilder();
 
-    public string CurrentSequence => string.Join("", playerSequence);
-    public bool isTimerRunning;
+    public string CurrentSequence => sequence.ToString();
+    public int SequenceLength => sequence.Length;
+    public float TimeLeft { get; private set; }
+    public bool IsTimerRunning { get; private set; }
 
-    public HackableObject currentTarget;   
-    
-    public void Awake()
-    {
-        SetCurrentTarget();
-        SetUpHackingTimer();
-    }
-    public void AddDirection(string direction)
-    {
-        if (direction == null) return;
+    void Awake() => TimeLeft = inputTimeLimit;
 
-        playerSequence.Add(direction);
-                    
-        //Debug.Log(string.Join(" ",playerSequence));
-
-    }
-
- 
-    public void ClearSequence()
-    {
-        playerSequence.Clear();
-    }
-
-    public bool IsValidPartialSequence()
-    {
-        string currentSequence = string.Join("",playerSequence);
-
-        foreach (var combo in currentTarget.Data.combinations)
-        {
-            if (combo.sequence.StartsWith(currentSequence))
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public string CheckSequence()
-    {
-        string currentSequence = string.Join("", playerSequence);
-
-        foreach (var combo in currentTarget.Data.combinations)
-        {
-            if(combo.sequence.Equals(currentSequence))
-            {
-                ClearSequence();
-                return  combo.abilityName;
-            }
-        }
-
-        return null;
-    }
-    
-    public void SetUpHackingTimer()
-    {
-        inputTimer = inputTimeLimit;
-        timerBar.maxValue = inputTimeLimit;
-        timerBar.minValue = 0.0f;
-
-    }
-    public void StartHackingTimer()
-    {
-        if(!isTimerRunning) return;
-
-        inputTimer -= Time.deltaTime;
-        timerBar.value = inputTimer;
-
-        if(inputTimer <= 0.0f) 
-        { 
-            inputTimer = 0;
-            timerBar.value = 0;
-
-            player.Hack.StartCoroutine(player.Hack.ChangeSequenceArrowUIColour(Color.darkRed, player.Hack.comboInvalidSeconds));
-            player.Hack.StartCoroutine(player.Hack.ChangeBackgroundColour(player.Hack.sequenceBG, Color.darkRed, player.Hack.comboInvalidSeconds));
-            player.Hack.StartCoroutine(player.Hack.ChangeBackgroundColour(player.Hack.combosBG, Color.darkRed, player.Hack.comboInvalidSeconds));
-            ClearSequence();
-            StopHackingTimer();
-            inputTimer = inputTimeLimit;
-            timerBar.value = inputTimeLimit;
-            player.Hack.ResetComboList();
-        }
-        
-    }
-    public void StopHackingTimer()
-    {
-        isTimerRunning = false;
-    }
-
-    public void BeginSequence()
-    {
-        inputTimer = inputTimeLimit;
-        timerBar.value = inputTimeLimit;
-        isTimerRunning = true;
-    }
     public void SetCurrentTarget()
     {
-        Transform target = player.TargetFndr.currentTarget;
-
-        if (target == null)
-        {
-            currentTarget = null;
-            return;
-        }
-
-        currentTarget = target?.GetComponentInParent<HackableObject>();
-        var dic = currentTarget.Data;
-        Debug.Log(currentTarget);
+        var t = player.TargetFndr.currentTarget;
+        currentTarget = t != null ? t.GetComponentInParent<HackableObject>() : null;
     }
 
+    public void AddDirection(char dir)
+    {
+        if (!IsTimerRunning) StartTimer();
+        sequence.Append(dir);
+    }
 
+    public void ClearSequence()
+    {
+        sequence.Clear();
+        StopTimer();
+    }
+
+    public bool HasPrefixMatch()
+    {
+        string s = CurrentSequence;
+        return currentTarget.Data.combinations.Any(c => c.sequence.StartsWith(s));
+    }
+
+    public string FindAbility()
+    {
+        string s = CurrentSequence;
+        var combo = currentTarget.Data.combinations.FirstOrDefault(c => c.sequence == s);
+        return combo?.abilityName;   // works if combo is a class
+    }
+
+    public void StartTimer() { TimeLeft = inputTimeLimit; IsTimerRunning = true; }
+    public void StopTimer()  { TimeLeft = inputTimeLimit; IsTimerRunning = false; }
+
+    /// Returns true on the frame the timer runs out.
+    public bool TickTimer()
+    {
+        if (!IsTimerRunning) return false;
+        TimeLeft -= Time.deltaTime;
+        if (TimeLeft > 0f) return false;
+        StopTimer();
+        return true;
+    }
 }
