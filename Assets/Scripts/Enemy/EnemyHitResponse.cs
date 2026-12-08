@@ -19,13 +19,13 @@ public class EnemyHitResponse : MonoBehaviour
     void OnDamaged(float amount)
     {
         Debug.Log($"Hit for {amount}hp");
-        animator?.SetTrigger("Hit");
+        if(animator) animator.SetTrigger("Hit");
 
     }
-    public void RemoveGameObject() =>  Destroy(health.gameObject);
 
     void OnDied()
     {
         animator.CrossFade("Dead", 0.05f);
     }
+    public void RemoveGameObject() =>  Destroy(health.gameObject);
 }

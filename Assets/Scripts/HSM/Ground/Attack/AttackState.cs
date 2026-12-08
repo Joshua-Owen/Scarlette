@@ -1,4 +1,5 @@
 
+using NUnit.Framework;
 using  UnityEngine;
 
 public class AttackState : GroundedState
@@ -11,14 +12,20 @@ public class AttackState : GroundedState
     {
         base.Enter();
         player.Combat.StartCombo();
+            player.Movement.FaceAttackDirection();
         PlayCurrentAttack();
     }
 
     public override void Update()
     {
         base.Update();
-
         player.Movement.HandleIdleMovement();
+        player.Movement.HandleMovementSetUp();
+        if (player.Combat.attackTimer < 0.15f)
+        {
+            player.Movement.HandleRotation(1200f);
+            
+        }
         var combat = player.Combat;
         combat.Tick(player.Inputs.attackInput);
 
@@ -41,6 +48,10 @@ public class AttackState : GroundedState
         //Debug.Log($"animation = {player.Combat.Current.animationState}");
         player.Anim.animator.CrossFade(player.Combat.Current.animationState.name, 0.05f,1);
     }
-
+    public override void Exit()
+    {
+        base.Exit();
+        player.Anim.HitboxClose();
+    }
 
 }

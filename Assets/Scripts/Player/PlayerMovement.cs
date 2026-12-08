@@ -1,4 +1,5 @@
 
+using Unity.Mathematics;
 using UnityEngine;
 
 
@@ -21,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float maxSpeed = 5f;
     [SerializeField] float acceleration = 10f;
     [SerializeField] float deceleration = 20f;
+    [SerializeField] float AttackRotationSpeed = 540f;
     [SerializeField] float rotationSpeed = 540f;
     [SerializeField] float airRotationSpeed = 54f;
     [SerializeField] float groundGravity = -2f;
@@ -51,7 +53,6 @@ public class PlayerMovement : MonoBehaviour
     
     void Start()
     {
-
         cameraTransform = Camera.main.transform;
         input = GetComponent<PlayerInputs>();
         targetFinder = cameraTransform.GetComponent<TargetFinder>();
@@ -81,7 +82,7 @@ public class PlayerMovement : MonoBehaviour
         return Vector3.ClampMagnitude(right * move.x + forward * move.y, 1f);
     }
 
-    public void HandleRotation()
+    public void HandleRotation(float? speedOverride = null)
     {
         Vector3 facing; 
   
@@ -102,7 +103,7 @@ public class PlayerMovement : MonoBehaviour
         if (facing.sqrMagnitude < 0.0001f) return;
 
         float  speed =  playerGrounded.IsGrounded ? rotationSpeed : airRotationSpeed;
-
+        speed = speedOverride ?? speed;
         transform.rotation = Quaternion.RotateTowards( transform.rotation, Quaternion.LookRotation(facing), speed * Time.deltaTime);
      
          
@@ -137,11 +138,22 @@ public class PlayerMovement : MonoBehaviour
         
         currentSpeed = Mathf.MoveTowards(currentSpeed, target, rate * Time.deltaTime);
     }
+
+    public void FaceAttackDirection()
+    {
+        if (targetFinder.isLockedOn) return;
+        var attackDir = inputDirection;
+        attackDir.y = 0;
+        if(attackDir.sqrMagnitude > 0.1f)
+        {
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(attackDir), AttackRotationSpeed * Time.deltaTime);
+        }
+    }
 #endregion
     public void HandleAirbourneMovement()
     {
         HandleSpeed();
-        //aircontrol = isO nSteepSlope ? aircontrol : 0f;
+        //aircontrol = isOnSteepSlope ? aircontrol : 0f;
         var current = new Vector3(velocity.x, 0, velocity.z);
         var target = DesiredDirection * currentSpeed;
         var result = Vector3.MoveTowards(current, target, aircontrol * Time.deltaTime);

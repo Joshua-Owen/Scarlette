@@ -43,6 +43,8 @@ GameObject:
   - component: {fileID: 6741565045371515701}
   - component: {fileID: 3204361616642632931}
   - component: {fileID: 1732021595361898201}
+  - component: {fileID: 8751237342252769518}
+  - component: {fileID: 917207429927046598}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Enemy
@@ -138,6 +140,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+--- !u!54 &8751237342252769518
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4991272491473609382}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &917207429927046598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4991272491473609382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5691041195389546a851781469601b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitReaction
+  health: {fileID: 1732021595361898201}
+  animator: {fileID: 2186215761142996042}
 --- !u!1 &6112841947376202006
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,6 +193,7 @@ GameObject:
   - component: {fileID: 5640926946971348597}
   - component: {fileID: 2447697441491202643}
   - component: {fileID: 3821233392153623012}
+  - component: {fileID: 4111560910843527303}
   m_Layer: 7
   m_Name: Enemy Collider
   m_TagString: Enemy
@@ -229,6 +273,29 @@ CapsuleCollider:
   serializedVersion: 2
   m_Radius: 0.2
   m_Height: 2.1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!136 &4111560910843527303
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6112841947376202006}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.2
+  m_Height: 1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &5709555041036755419
@@ -317,7 +384,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ba47db03538e1a4187780616768d39c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5290782286392532858}
+      addedObject: {fileID: 3037594003021757788}
   m_SourcePrefab: {fileID: 100100000, guid: 3ba47db03538e1a4187780616768d39c, type: 3}
 --- !u!95 &2186215761142996042 stripped
 Animator:
@@ -329,7 +396,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ba47db03538e1a4187780616768d39c, type: 3}
   m_PrefabInstance: {fileID: 5709555041036755419}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5290782286392532858
+--- !u!114 &3037594003021757788
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -338,12 +405,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4899076225064262794}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5691041195389546a851781469601b4, type: 3}
+  m_Script: {fileID: 11500000, guid: ab67cbeaf1582ee4d86df2d9bf0d8550, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitReaction
-  health: {fileID: 1732021595361898201}
-  animator: {fileID: 2186215761142996042}
-  enemy: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimationRelay
+  hitResponse: {fileID: 917207429927046598}
 --- !u!4 &5239607704417470000 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3ba47db03538e1a4187780616768d39c, type: 3}

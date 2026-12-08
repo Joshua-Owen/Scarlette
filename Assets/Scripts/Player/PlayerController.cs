@@ -45,7 +45,8 @@ public class PlayerController : MonoBehaviour
         isOnSlope = Grounded.IsOnSteepSlope;
         isGrounded = Grounded.IsGrounded;
         isJumping = PlayerSM.currentState == PlayerSM.jumpState ? true : false;   
-        cc.Move(Movement.velocity * Time.deltaTime);
+        
+        if(isMoving) cc.Move(Movement.velocity * Time.deltaTime);
 
 
     }
