@@ -2,20 +2,20 @@ using UnityEngine;
 
 public class PlayerStateMachine : MonoBehaviour
 {
-    public PlayerState currentState;
+    [System.NonSerialized] public PlayerState currentState;
     private PlayerController player;
     PlayerState pending;
 
     [System.NonSerialized] public IdleState idleState;
-    public MoveState moveState;
-    public GroundedState groundedState;
-    public AirbourneState airbourneState;
-    public FallState fallState;
-    public JumpState jumpState;
-    public SlopeState slopeState;
-    public DodgeState dodgeState;
-    public HackState hackState;
-    public AttackState attackState;
+    [System.NonSerialized] public MoveState moveState;
+    [System.NonSerialized] public GroundedState groundedState;
+    [System.NonSerialized] public AirbourneState airbourneState;
+    [System.NonSerialized] public FallState fallState;
+    [System.NonSerialized] public JumpState jumpState;
+    [System.NonSerialized] public SlopeState slopeState;
+    [System.NonSerialized] public DodgeState dodgeState;
+    [System.NonSerialized] public HackState hackState;
+    [System.NonSerialized] public AttackState attackState;
 
     
     private void Awake()
