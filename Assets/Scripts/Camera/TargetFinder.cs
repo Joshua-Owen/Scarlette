@@ -236,7 +236,6 @@ public class TargetFinder : MonoBehaviour
     Transform FindClosestTarget()
     {
         
-        Debug.Log("beep boop");
         RemoveDestroyedTargets();
         if(targetList.Count <= 0)
         {
