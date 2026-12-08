@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1dddbc308cb5845bdf9fd568e20fe2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 30
 --- !u!54 &8751237342252769518
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -166,7 +166,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!114 &917207429927046598
 MonoBehaviour:
@@ -194,6 +194,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13fea1cc87fe82d47a9e6d1d15eff820, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  lookRadius: 4.38
+  lookDistance: 4.48
+  LookRotationSpeed: 100
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &6112841947376202006
 GameObject:
   m_ObjectHideFlags: 0
