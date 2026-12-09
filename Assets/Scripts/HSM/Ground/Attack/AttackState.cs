@@ -12,7 +12,7 @@ public class AttackState : GroundedState
     {
         base.Enter();
         player.Combat.StartCombo();
-            player.Movement.FaceAttackDirection();
+        player.Movement.FaceAttackDirection();
         PlayCurrentAttack();
     }
 
@@ -27,7 +27,7 @@ public class AttackState : GroundedState
             
         }
         var combat = player.Combat;
-        combat.Tick(player.Inputs.attackInput);
+        combat.AttackTick(player.Inputs.attackInput);
 
         if( combat.attackBuffered && combat.inChainWindow && combat.HasNextAttack)
         {
@@ -46,7 +46,10 @@ public class AttackState : GroundedState
     void PlayCurrentAttack()
     {
         //Debug.Log($"animation = {player.Combat.Current.animationState}");
+        var attack = player.Combat.Current;
+        player.Anim.animator.SetFloat("AttackSpeed", attack.speed);
         player.Anim.animator.CrossFade(player.Combat.Current.animationState.name, 0.05f,1);
+       
     }
     public override void Exit()
     {

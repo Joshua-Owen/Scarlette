@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class PlayerCombat : MonoBehaviour
@@ -7,12 +8,21 @@ public class PlayerCombat : MonoBehaviour
     public bool attackBuffered { get; private set;}
 
     public AttackData Current => lightCombo[comboIndex];
-    public bool IsFinished => attackTimer >= Current.animationState.length;
-    public bool inChainWindow => attackTimer >= Current.animationState.length * .8;
-    public bool HasNextAttack => comboIndex < lightCombo.Length - 1;
+    //public AttackData Current { get; private set;}
+    public float attackDuration => Current.duration / Current.speed;
+    public bool IsFinished => attackTimer >= attackDuration;
+    public bool inChainWindow => attackTimer >= attackDuration * Current.attackTimerBufferPercentage;
     
+    public bool HasNextAttack => comboIndex < lightCombo.Length - 1;
+    bool lightBuffered; 
+    bool heavyBuffered;
     [SerializeField] AttackData[] lightCombo;
-
+    [SerializeField] Animator playerAnim;
+    public float GetCurrentAnimationSpeed()
+    {
+        var state = playerAnim.GetCurrentAnimatorStateInfo(1).speed;
+        return state;
+    }
     public void StartCombo()
     {
         comboIndex = 0; 
@@ -22,7 +32,7 @@ public class PlayerCombat : MonoBehaviour
     {
        comboIndex++;
         //Debug.Log($"combo index: {comboIndex}");
-               BeginAttack();
+        BeginAttack();
     }
     void BeginAttack()
     {
@@ -30,7 +40,7 @@ public class PlayerCombat : MonoBehaviour
         attackBuffered = false;
     }
 
-    public void Tick(bool attackPressed)
+    public void AttackTick(bool attackPressed)
     {
         attackTimer += Time.deltaTime;
 

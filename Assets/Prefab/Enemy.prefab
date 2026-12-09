@@ -183,7 +183,7 @@ MonoBehaviour:
   health: {fileID: 1732021595361898201}
   animator: {fileID: 2186215761142996042}
   enemy: {fileID: 3095181524853956409}
-  KnockbackStrength: 5
+  KnockbackStrength: 2
   player: {fileID: 0}
 --- !u!114 &3095181524853956409
 MonoBehaviour:
