@@ -1316,6 +1316,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 38907a5085a8b914aa747e61d6b07124, type: 2}
   - {fileID: 11400000, guid: 4a7e32eb9df367d4a85298177c8a6c4c, type: 2}
   - {fileID: 11400000, guid: 59b6a0e4194926d48910f0f4b2579323, type: 2}
+  playerAnim: {fileID: 582241811}
 --- !u!114 &836613796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2954,6 +2955,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 917207429927046598, guid: 360cb2fbd02c83d4bb6f5caa25026ab4, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 836613788}
+    - target: {fileID: 3095181524853956409, guid: 360cb2fbd02c83d4bb6f5caa25026ab4, type: 3}
+      propertyPath: playerTransform
+      value: 
+      objectReference: {fileID: 836613788}
     - target: {fileID: 4939021353422711383, guid: 360cb2fbd02c83d4bb6f5caa25026ab4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
