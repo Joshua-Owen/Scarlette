@@ -10,11 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 607e180d17794b54e9f8a37358638b6d, type: 3}
-  m_Name: Medium
+  m_Name: Heavy 2
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
-  animationState: {fileID: 7400000, guid: e19eaa81172336e4894c0ffa2dee16c3, type: 2}
-  damage: 12
+  animationState: {fileID: 7400000, guid: ea4115fdbeac6ed4e8c7af37aa575db6, type: 2}
+  damage: 200
   staggerDamage: 5
   canBeParried: 1
-  speed: 1
-  attackTimerBufferPercentage: 0.8
+  speed: 0.6
+  attackTimerBufferPercentage: 0.762
+  type: 1
+  nextOnLight: {fileID: 11400000, guid: 59b6a0e4194926d48910f0f4b2579323, type: 2}
+  nextOnHeavy: {fileID: 11400000, guid: 0c02f107e74866b46828991ea7eed9e3, type: 2}

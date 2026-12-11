@@ -31,10 +31,14 @@ public class IdleState : GroundedState
         {
             Go(stateMachine.moveState);
         }
-        if(player.Inputs.attackInput)
+        if(player.Inputs.hasLightAttackInput ||  player.Inputs.hasHeavyAttackInput)
         {
-            Go(stateMachine.attackState);
+            Go(stateMachine.comboState);
             return;
+        }
+        if(player.Inputs.hasDashAttackInput && !player.isHitBoxOpen)
+        {
+            Go(stateMachine.dashAttackState);
         }
 
     }

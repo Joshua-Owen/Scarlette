@@ -25,12 +25,15 @@ public class PlayerController : MonoBehaviour
     public PlayerAnim Anim => playerAnim;
     [SerializeField] PlayerCombat playerCombat;
     public PlayerCombat Combat => playerCombat;
+    [SerializeField] Hitbox weaponHitBox;
     
     public bool isGrounded;
     public bool isMoving;
     public bool isNotMoving;
     public bool isOnSlope;
     public bool isJumping;
+    public bool isHitBoxOpen;
+
     public Vector3 idleVelocity;
     void Start()
     {
@@ -38,6 +41,7 @@ public class PlayerController : MonoBehaviour
     }
     void Update()
     {
+
         playerGrounded.HandleGroundCheck();
        // Movement.HandleMovementSetUp();
         isMoving = Inputs.MoveInput.sqrMagnitude > 0.1f;
@@ -45,8 +49,9 @@ public class PlayerController : MonoBehaviour
         isOnSlope = Grounded.IsOnSteepSlope;
         isGrounded = Grounded.IsGrounded;
         isJumping = PlayerSM.currentState == PlayerSM.jumpState ? true : false;   
-        
-        if(isMoving) cc.Move(Movement.velocity * Time.deltaTime);
+        isHitBoxOpen = weaponHitBox.isHitBoxOpen;
+
+        if(isMoving||Movement.isDashing) cc.Move(Movement.velocity * Time.deltaTime);
 
 
     }
@@ -66,6 +71,17 @@ public class PlayerController : MonoBehaviour
         if (Movement.isDodging)
         {
             Movement.HandleDodge();
+        }
+    }
+    public void Dash()
+    {
+        if(!Movement.isDashing)
+        {
+            Movement.StartDash();
+        }
+        if (Movement.isDashing)
+        {
+            Movement.HandleDash();
         }
     }
     

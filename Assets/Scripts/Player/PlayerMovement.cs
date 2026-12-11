@@ -1,5 +1,4 @@
 
-using Unity.Mathematics;
 using UnityEngine;
 
 
@@ -43,13 +42,18 @@ public class PlayerMovement : MonoBehaviour
     [Header("Dodge")]
     [SerializeField] float dodgeSpeed = 10;
     [SerializeField] float dodgeDuration = 0.5f;
-    
+
     public Vector3 velocity;
     public Vector3 DesiredDirection;
     public Vector3 inputDirection;
     public bool isDodging;
     public float aircontrol = 0.5f;
-    
+    [Header("Dash")]
+    public bool isDashing;
+    [SerializeField] float dashTimer;
+    [SerializeField] Vector3 dashDirection;
+    [SerializeField] float dashSpeed;
+    [SerializeField] float dashDuration = 3f;
     
     void Start()
     {
@@ -57,11 +61,14 @@ public class PlayerMovement : MonoBehaviour
         input = GetComponent<PlayerInputs>();
         targetFinder = cameraTransform.GetComponent<TargetFinder>();
     }
-  
 
-    
 
-#region movement    
+
+    void Update()
+    {
+        
+    }
+    #region movement    
     public void HandleMovementSetUp()
     {
         inputDirection = Vector3.ClampMagnitude(new Vector3(input.MoveInput.x, 0, input.MoveInput.y), 1f);
@@ -149,6 +156,7 @@ public class PlayerMovement : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(attackDir), AttackRotationSpeed * Time.deltaTime);
         }
     }
+   
 #endregion
     public void HandleAirbourneMovement()
     {
@@ -220,6 +228,38 @@ public class PlayerMovement : MonoBehaviour
        dodgeDirection = input.MoveInput.sqrMagnitude > 0.1f ?
         CameraRelative(input.MoveInput).normalized :
         -transform.forward;
+    }
+
+
+
+     public void HandleDash()
+    {
+        var dashClipLength = GetComponent<PlayerAnim>().animator.GetCurrentAnimatorStateInfo(1).length;
+
+        dashTimer += Time.deltaTime;
+        velocity.x = dashDirection.x * dashSpeed;
+        velocity.z = dashDirection.z * dashSpeed;
+
+        if(dashTimer >= dashDuration)
+        {
+            velocity = Vector3.zero;
+        }
+        if (dashTimer >= dashClipLength)
+        {
+            playerGrounded.distanceToGround -= 0.5f;
+            isDashing = false; 
+            
+        }
+    }
+
+    public void StartDash()
+    {
+        isDashing = true;
+        dashTimer = 0f;
+
+        playerGrounded.distanceToGround += 0.5f; 
+
+       dashDirection = transform.forward;
     }
 
     #endregion

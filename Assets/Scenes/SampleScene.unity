@@ -1151,11 +1151,13 @@ MonoBehaviour:
   targetFinder: {fileID: 330585548}
   playerAnim: {fileID: 836613793}
   playerCombat: {fileID: 836613795}
+  weaponHitBox: {fileID: 2099523931}
   isGrounded: 0
   isMoving: 0
   isNotMoving: 0
   isOnSlope: 0
   isJumping: 0
+  isHitBoxOpen: 0
   idleVelocity: {x: 0, y: 0, z: 0}
 --- !u!4 &836613788
 Transform:
@@ -1244,6 +1246,11 @@ MonoBehaviour:
   inputDirection: {x: 0, y: 0, z: 0}
   isDodging: 0
   aircontrol: 100
+  isDashing: 0
+  dashTimer: 0
+  dashDirection: {x: 0, y: 0, z: 0}
+  dashSpeed: 10
+  dashDuration: 0.4
 --- !u!114 &836613792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1312,10 +1319,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 036b48aef0f14dc4bbe1eab7b77a7dae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
-  lightCombo:
-  - {fileID: 11400000, guid: 38907a5085a8b914aa747e61d6b07124, type: 2}
-  - {fileID: 11400000, guid: 4a7e32eb9df367d4a85298177c8a6c4c, type: 2}
-  - {fileID: 11400000, guid: 59b6a0e4194926d48910f0f4b2579323, type: 2}
+  Current: {fileID: 0}
+  lightOpener: {fileID: 11400000, guid: 38907a5085a8b914aa747e61d6b07124, type: 2}
+  heavyOpener: {fileID: 11400000, guid: 76b18c1c4dab49445a3297decc6be48e, type: 2}
+  dashAttack: {fileID: 11400000, guid: 7b85d1a08d842ee42ae56fd5c5e4eb6d, type: 2}
   playerAnim: {fileID: 582241811}
 --- !u!114 &836613796
 MonoBehaviour:
@@ -2885,6 +2892,10 @@ PrefabInstance:
     - target: {fileID: 6110587580779079064, guid: 70307e816a8d4d543a21f1f08217c5af, type: 3}
       propertyPath: m_Name
       value: Sword GameObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 6110587580779079064, guid: 70307e816a8d4d543a21f1f08217c5af, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7523387442740654397, guid: 70307e816a8d4d543a21f1f08217c5af, type: 3}
       propertyPath: ownHealth

@@ -2,23 +2,29 @@
 using NUnit.Framework;
 using  UnityEngine;
 
-public class AttackState : GroundedState
+public class ComboState : GroundedState
 {
-    public AttackState(PlayerStateMachine stateMachine, PlayerController player) : base(stateMachine, player)
+    bool isDashAttacking;
+    public ComboState(PlayerStateMachine stateMachine, PlayerController player) : base(stateMachine, player)
     {
     }
 
     public override void Enter()
     {
         base.Enter();
-        player.Combat.StartCombo();
+     
+        var attackType = player.Inputs.hasLightAttackInput ? AttackType.Light : AttackType.Heavy;
+        player.Combat.StartCombo(attackType);
         player.Movement.FaceAttackDirection();
-        PlayCurrentAttack();
+        PlayCurrentAttack(); 
+        
     }
+    
 
     public override void Update()
     {
         base.Update();
+       
         player.Movement.HandleIdleMovement();
         player.Movement.HandleMovementSetUp();
         if (player.Combat.attackTimer < 0.15f)
@@ -27,7 +33,7 @@ public class AttackState : GroundedState
             
         }
         var combat = player.Combat;
-        combat.AttackTick(player.Inputs.attackInput);
+        combat.AttackTick(player.Inputs.hasLightAttackInput, player.Inputs.hasHeavyAttackInput);
 
         if( combat.attackBuffered && combat.inChainWindow && combat.HasNextAttack)
         {
@@ -37,9 +43,16 @@ public class AttackState : GroundedState
         }  
         if (combat.IsFinished)
         {
-         
+        
             Go(player.isMoving ? stateMachine.moveState : stateMachine.idleState);
         }
+         if(player.Inputs.hasDashAttackInput && !player.isHitBoxOpen)
+        {
+            Go(stateMachine.dashAttackState);
+            return;
+        }
+         
+        
       
     }
 

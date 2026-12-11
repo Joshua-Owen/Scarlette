@@ -4,7 +4,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerInputs : MonoBehaviour
 {
-    InputAction moveAction, JumpAction, lookAction, lockOnAction, switchTargetLeftAction, switchTargetRightAction, dodgeAction, hackAction, hackInputAction, HackConfirmAction, attackAction;
+    InputAction moveAction, JumpAction, lookAction, lockOnAction, 
+    switchTargetLeftAction, switchTargetRightAction, dodgeAction, 
+    hackAction, hackInputAction, HackConfirmAction, lightAttackAction, dashAttackAction, heavyAttackAction;
     
     public Vector2 MoveInput {get; private set;}
     public Vector2 LookInput {get; private set;}
@@ -17,7 +19,9 @@ public class PlayerInputs : MonoBehaviour
     public bool HackReleased {get; private set;}
     public bool HackConfirm {get; private set;}
     public Vector2 HackInput { get; private set;}
-    public bool attackInput { get; private set;}
+    public bool hasLightAttackInput { get; private set;}
+    public bool hasDashAttackInput { get; private set;}
+    public bool hasHeavyAttackInput { get; private set;}
     void Start()
     {
         moveAction = InputSystem.actions.FindAction("Player/Move");
@@ -29,7 +33,9 @@ public class PlayerInputs : MonoBehaviour
         dodgeAction = InputSystem.actions.FindAction("Player/Dodge");
         hackAction = InputSystem.actions.FindAction("Hack/Hack");
         hackInputAction = InputSystem.actions.FindAction("Hack/HackInput");
-        attackAction = InputSystem.actions.FindAction("Player/Attack");
+        lightAttackAction = InputSystem.actions.FindAction("Player/L.Attack");
+        dashAttackAction = InputSystem.actions.FindAction("Player/D.Attack");
+        heavyAttackAction = InputSystem.actions.FindAction("Player/H.Attack");
         HackConfirmAction = InputSystem.actions.FindAction("Hack/HackConfirm");
 
         moveAction?.Enable();
@@ -41,7 +47,9 @@ public class PlayerInputs : MonoBehaviour
         dodgeAction?.Enable();
         hackAction?.Enable();
         hackInputAction?.Enable();
-        attackAction?.Enable();
+        lightAttackAction?.Enable();
+        dashAttackAction?.Enable();
+        heavyAttackAction?.Enable();
         HackConfirmAction?.Enable();
     }
 
@@ -56,7 +64,9 @@ public class PlayerInputs : MonoBehaviour
         ReadDodgeInput();
         ReadHackToggle();
         ReadHackInput();
-        ReadAttackInput();
+        ReadLightAttackInput();
+        ReadDashAttackInput();
+        ReadHeavyAttackInput();
         ReadHackConfirmAction();
     }
 
@@ -71,7 +81,9 @@ public class PlayerInputs : MonoBehaviour
     void ReadSwitchTargetInputLeft() => SwitchTargetInputLeft = switchTargetLeftAction.WasPerformedThisFrame();
     void ReadSwitchTargetInputRight() => SwitchTargetInputRight = switchTargetRightAction.WasPressedThisFrame();
     void ReadDodgeInput() => DodgePressed = dodgeAction.WasPressedThisFrame();
-    void ReadAttackInput() => attackInput = attackAction.WasPressedThisFrame();
+    void ReadLightAttackInput() => hasLightAttackInput = lightAttackAction.WasReleasedThisFrame();
+    void ReadHeavyAttackInput() => hasHeavyAttackInput = heavyAttackAction.WasReleasedThisFrame();
+    void ReadDashAttackInput() => hasDashAttackInput = dashAttackAction.WasPerformedThisFrame();
 
     void ReadHackToggle()
     {
@@ -95,6 +107,7 @@ public class PlayerInputs : MonoBehaviour
     }
 
     public void ReadHackConfirmAction() => HackConfirm = HackConfirmAction.WasPressedThisFrame();
+
 
 
 }

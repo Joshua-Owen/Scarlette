@@ -5,7 +5,7 @@ public class Hitbox : MonoBehaviour
 {
     [SerializeField] Collider hitCollider;
     [SerializeField] Health ownHealth;
-
+    public bool isHitBoxOpen;
     AttackData currentAttack;
     readonly HashSet<Hurtbox> alreadyHit = new();
 
@@ -14,7 +14,10 @@ public class Hitbox : MonoBehaviour
         hitCollider.enabled = false;
         
     }
-
+    void Update()
+    {
+        isHitBoxOpen = hitCollider.enabled;
+    }
     public void Open(AttackData attack)
     {
         currentAttack = attack;
