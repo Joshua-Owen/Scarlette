@@ -48690,7 +48690,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.5
+  - time: 0.73333335
     functionName: HitboxClose
     data: 
     objectReferenceParameter: {fileID: 11500000, guid: 78f19e9f854539c4d8a4234969fbe3c3, type: 3}
