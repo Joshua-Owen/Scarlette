@@ -1062,9 +1062,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.07232216
-  m_TransitionOffset: 0.1397696
-  m_ExitTime: 1.0036582
+  m_TransitionDuration: 1.4590158
+  m_TransitionOffset: 0.13976963
+  m_ExitTime: 1.0036583
   m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0

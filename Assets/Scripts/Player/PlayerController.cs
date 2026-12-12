@@ -44,14 +44,15 @@ public class PlayerController : MonoBehaviour
 
         playerGrounded.HandleGroundCheck();
        // Movement.HandleMovementSetUp();
-        isMoving = Inputs.MoveInput.sqrMagnitude > 0.1f;
+        isMoving = Inputs.MoveInput.sqrMagnitude > 0.1f && !Movement.isLunging;
         isNotMoving = Movement.currentSpeed < 0.1f;
         isOnSlope = Grounded.IsOnSteepSlope;
         isGrounded = Grounded.IsGrounded;
         isJumping = PlayerSM.currentState == PlayerSM.jumpState ? true : false;   
         isHitBoxOpen = weaponHitBox.isHitBoxOpen;
 
-        if(isMoving||Movement.isDashing) cc.Move(Movement.velocity * Time.deltaTime);
+       // if ((isMoving && PlayerSM.currentState != PlayerSM.comboState) || Movement.isLunging)
+            cc.Move(Movement.velocity * Time.deltaTime);
 
 
     }
@@ -73,7 +74,7 @@ public class PlayerController : MonoBehaviour
             Movement.HandleDodge();
         }
     }
-    public void Dash()
+    /*public void Dash()
     {
         if(!Movement.isDashing)
         {
@@ -83,7 +84,7 @@ public class PlayerController : MonoBehaviour
         {
             Movement.HandleDash();
         }
-    }
+    }*/
     
     public void Gravity()
     {

@@ -1,10 +1,10 @@
 
+using Mono.Cecil.Cil;
 using NUnit.Framework;
 using  UnityEngine;
 
 public class ComboState : GroundedState
 {
-    bool isDashAttacking;
     public ComboState(PlayerStateMachine stateMachine, PlayerController player) : base(stateMachine, player)
     {
     }
@@ -12,8 +12,9 @@ public class ComboState : GroundedState
     public override void Enter()
     {
         base.Enter();
-     
-        var attackType = player.Inputs.hasLightAttackInput ? AttackType.Light : AttackType.Heavy;
+        
+        var attackType = player.Inputs.hasDashAttackInput ? AttackType.Dash 
+            : (player.Inputs.hasLightAttackInput ? AttackType.Light : AttackType.Heavy);
         player.Combat.StartCombo(attackType);
         player.Movement.FaceAttackDirection();
         PlayCurrentAttack(); 
@@ -24,9 +25,19 @@ public class ComboState : GroundedState
     public override void Update()
     {
         base.Update();
-       
-        player.Movement.HandleIdleMovement();
+        var attack = player.Combat.Current;
+        float t = player.Combat.attackTimer / attack.duration;
         player.Movement.HandleMovementSetUp();
+
+        if (t >= attack.lungeStart && t <= attack.lungeEnd)
+        {
+            player.Movement.HandleAttackLunge(attack.lungeSpeed);
+        }
+        else
+        {
+            player.Movement.HandleIdleMovement(attack.type == AttackType.Dash ? player.Movement.dashDecel : null);
+        }
+
         if (player.Combat.attackTimer < 0.15f)
         {
             player.Movement.HandleRotation(1200f);
@@ -46,11 +57,10 @@ public class ComboState : GroundedState
         
             Go(player.isMoving ? stateMachine.moveState : stateMachine.idleState);
         }
-         if(player.Inputs.hasDashAttackInput && !player.isHitBoxOpen)
+         /*if(player.Inputs.hasDashAttackInput && !player.isHitBoxOpen)
         {
             Go(stateMachine.dashAttackState);
-            return;
-        }
+            */
          
         
       

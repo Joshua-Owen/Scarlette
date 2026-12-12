@@ -18,12 +18,12 @@ public class DashAttackState : GroundedState
     public override void Update()
     {
         base.Update();
-        player.Dash();
+        /*player.Dash();
         if(!player.Movement.isDashing)
         {
             Go(stateMachine.idleState);
             return;
-        }
+        }*/
     }
 
     private void PlayDashAttack()

@@ -31,16 +31,16 @@ public class MoveState : GroundedState
         {
            Go(stateMachine.idleState);
         }
-         if(player.Inputs.hasLightAttackInput ||  player.Inputs.hasHeavyAttackInput)
+         if(player.Inputs.hasLightAttackInput ||  player.Inputs.hasHeavyAttackInput || player.Inputs.hasDashAttackInput)
         {
             Go(stateMachine.comboState);
             return;
         }
-         if(player.Inputs.hasDashAttackInput && !player.isHitBoxOpen)
+        /* if(player.Inputs.hasDashAttackInput && !player.isHitBoxOpen)
         {
             Go(stateMachine.dashAttackState);
             return;
-        }
+        }*/
        
     }
 

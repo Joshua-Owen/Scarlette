@@ -49,11 +49,11 @@ public class PlayerMovement : MonoBehaviour
     public bool isDodging;
     public float aircontrol = 0.5f;
     [Header("Dash")]
-    public bool isDashing;
+    public bool isLunging;
     [SerializeField] float dashTimer;
     [SerializeField] Vector3 dashDirection;
     [SerializeField] float dashSpeed;
-    [SerializeField] float dashDuration = 3f;
+    public float dashDecel = 60f;
     
     void Start()
     {
@@ -116,10 +116,13 @@ public class PlayerMovement : MonoBehaviour
          
     }
 
-    public void HandleIdleMovement()
+    public void HandleIdleMovement(float? decelerationOverride = null)
     {
+        isLunging = false;
+        
         var idle = new Vector3(0, velocity.y, 0);
-        velocity = Vector3.MoveTowards(velocity, idle, deceleration * Time.deltaTime);
+        var decel = decelerationOverride ?? deceleration;
+        velocity = Vector3.MoveTowards(velocity, idle, decel * Time.deltaTime);
         currentSpeed = 0;
     }
     public void HandleGroundedMovement()
@@ -229,10 +232,10 @@ public class PlayerMovement : MonoBehaviour
         CameraRelative(input.MoveInput).normalized :
         -transform.forward;
     }
+    #endregion
 
-
-
-     public void HandleDash()
+    #region attack movement
+    /* public void HandleDash()
     {
         var dashClipLength = GetComponent<PlayerAnim>().animator.GetCurrentAnimatorStateInfo(1).length;
 
@@ -260,6 +263,33 @@ public class PlayerMovement : MonoBehaviour
         playerGrounded.distanceToGround += 0.5f; 
 
        dashDirection = transform.forward;
+    }*/
+
+    public void HandleAttackLunge(float speed)
+    {
+        isLunging = true;
+        var target = targetFinder.currentTarget;
+        var dir = transform.forward;
+        if (target != null)
+        {
+            var stopDistance = GetComponent<CharacterController>().radius - target.GetComponent<CapsuleCollider>().radius + 0.2f;
+            var toTarget = target.position - transform.position;
+            toTarget.y = 0;
+        
+            if (toTarget.magnitude < stopDistance)
+            {
+                velocity.x = 0f;
+                velocity.z = 0f;
+                isLunging = false;
+            }
+        
+            dir = toTarget.normalized;
+        }
+
+        velocity.x = dir.x * speed;
+        velocity.z = dir.z * speed;
+
+        
     }
 
     #endregion

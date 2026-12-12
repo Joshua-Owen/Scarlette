@@ -1,38 +1,107 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem.Utilities;
 
 public class Hitbox : MonoBehaviour
 {
-    [SerializeField] Collider hitCollider;
     [SerializeField] Health ownHealth;
     public bool isHitBoxOpen;
     AttackData currentAttack;
     readonly HashSet<Hurtbox> alreadyHit = new();
+    
+    [SerializeField] Transform hitBoxBase;
+    [SerializeField] Transform hitBoxTip;
+    [SerializeField] float  hitBoxRadius;
+    [SerializeField] LayerMask enemyLayer;
+    Vector3 prevBase, prevTip;
+    readonly Collider[] results = new Collider[16];
 
-    void Awake()
-    {
-        hitCollider.enabled = false;
-        
-    }
-    void Update()
-    {
-        isHitBoxOpen = hitCollider.enabled;
-    }
     public void Open(AttackData attack)
     {
+        
+    Debug.Log($"Hitbox.Open on {name}", this);
         currentAttack = attack;
         alreadyHit.Clear();
-        hitCollider.enabled = true;
+        //debugStamps.Clear();
+        prevBase = hitBoxBase.position;
+        prevTip = hitBoxTip.position;
+        
+        isHitBoxOpen = true;
+
     }
-
-    public void Close() => hitCollider.enabled = false;
-
-    void OnTriggerEnter(Collider other)
+    void LateUpdate()
     {
-        if (!other.TryGetComponent(out Hurtbox hurtbox)) return;
-        if (hurtbox.Owner == ownHealth) return;
-        if(!alreadyHit.Add(hurtbox)) return;
-        Debug.Log("Hurtbox found");
-        hurtbox.ReceiveHit(currentAttack);
+
+        if (isHitBoxOpen) CheckHit();
     }
+
+
+    public void Close() => isHitBoxOpen = false;
+
+    void CheckHit()
+    {
+        Vector3 baseNow = hitBoxBase.position;
+        Vector3 tipNow = hitBoxTip.position;
+
+        const int STEPS = 4;
+        for ( var i = 1; i <= STEPS; i++)
+        {
+            float f = i / (float)STEPS;
+            Vector3 b = Vector3.Lerp(prevBase, baseNow, f);
+            Vector3 t = Vector3.Lerp(prevTip, tipNow, f);
+
+            //debugStamps.Add((b, t));
+
+            int count = Physics.OverlapCapsuleNonAlloc(b,t,hitBoxRadius, results, enemyLayer, QueryTriggerInteraction.Collide);
+        
+            for (int j = 0; j < count; j++)
+            {
+                if (!results[j].TryGetComponent(out Hurtbox hurtbox)) continue;
+                if (hurtbox.Owner == ownHealth) continue;
+                if(!alreadyHit.Add(hurtbox)) continue;
+
+                hurtbox.ReceiveHit(currentAttack);
+                
+            }
+        
+        }
+      
+        prevBase = baseNow;
+        prevTip = tipNow;
+    }
+
+
+/*readonly List<(Vector3 b, Vector3 t)> debugStamps = new();
+
+    void OnDrawGizmos()
+{
+     if (hitBoxBase == null || hitBoxTip == null) return;
+    Gizmos.color = Color.green;
+    DrawWireCapsule(hitBoxBase.position, hitBoxTip.position, hitBoxRadius);
+
+    Gizmos.color = Color.red;
+    foreach (var (b, t) in debugStamps)
+        DrawWireCapsule(b, t, hitBoxRadius);
+
+}
+
+static void DrawWireCapsule(Vector3 a, Vector3 b, float r)
+{
+    Gizmos.DrawWireSphere(a, r);
+    Gizmos.DrawWireSphere(b, r);
+
+    Vector3 axis = (b - a).normalized;
+    if (axis == Vector3.zero) return;
+
+    // two directions at right angles to the capsule's axis
+    Vector3 side = Vector3.Cross(axis, Vector3.up);
+    if (side.sqrMagnitude < 0.001f) side = Vector3.Cross(axis, Vector3.right);
+    side.Normalize();
+    Vector3 up = Vector3.Cross(axis, side);
+
+    Gizmos.DrawLine(a + side * r, b + side * r);
+    Gizmos.DrawLine(a - side * r, b - side * r);
+    Gizmos.DrawLine(a + up * r, b + up * r);
+    Gizmos.DrawLine(a - up * r, b - up * r);
+}*/
 }

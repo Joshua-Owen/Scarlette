@@ -1,5 +1,6 @@
 using System.Reflection.Metadata.Ecma335;
 using System.Runtime.CompilerServices;
+using Unity.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -26,7 +27,13 @@ public class PlayerCombat : MonoBehaviour
     
     public void StartCombo(AttackType input)
     {
-        BeginAttack(input == AttackType.Light ? lightOpener : heavyOpener);
+        //BeginAttack(input == AttackType.Light ? lightOpener : heavyOpener);
+        BeginAttack (input switch
+        {
+            AttackType.Dash => dashAttack,
+            AttackType.Light => lightOpener,
+            _ => heavyOpener
+        });
     }
     
     public void NextAttack()

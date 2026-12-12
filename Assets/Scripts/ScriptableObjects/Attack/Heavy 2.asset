@@ -17,6 +17,9 @@ MonoBehaviour:
   staggerDamage: 5
   canBeParried: 1
   speed: 0.6
+  lungeSpeed: 5
+  lungeStart: 0.548
+  lungeEnd: 0.721
   attackTimerBufferPercentage: 0.762
   type: 1
   nextOnLight: {fileID: 11400000, guid: 59b6a0e4194926d48910f0f4b2579323, type: 2}

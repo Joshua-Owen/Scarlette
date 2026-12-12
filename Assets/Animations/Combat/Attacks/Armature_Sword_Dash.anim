@@ -48683,14 +48683,14 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 1
   m_Events:
-  - time: 0.26666668
+  - time: 0.23333333
     functionName: HitboxOpen
     data: 
     objectReferenceParameter: {fileID: 11500000, guid: 78f19e9f854539c4d8a4234969fbe3c3, type: 3}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.43333334
+  - time: 0.5
     functionName: HitboxClose
     data: 
     objectReferenceParameter: {fileID: 11500000, guid: 78f19e9f854539c4d8a4234969fbe3c3, type: 3}

@@ -11,12 +11,12 @@ public class IdleState : GroundedState
         base.Enter();
         //Debug.Log("Entered Idle");
         player.Anim.animator.CrossFade("Grounded Movement",0.1f);
+         player.Movement.HandleIdleMovement();
     }
 
     public override void Update()
     {
         base.Update();
-        player.Movement.HandleIdleMovement();
         //Debug.Log("Updating Idle");
         
         if(TryGroundedTransitions()) return;
@@ -31,15 +31,15 @@ public class IdleState : GroundedState
         {
             Go(stateMachine.moveState);
         }
-        if(player.Inputs.hasLightAttackInput ||  player.Inputs.hasHeavyAttackInput)
+        if(player.Inputs.hasLightAttackInput ||  player.Inputs.hasHeavyAttackInput || player.Inputs.hasDashAttackInput)
         {
             Go(stateMachine.comboState);
             return;
         }
-        if(player.Inputs.hasDashAttackInput && !player.isHitBoxOpen)
+        /*if(player.Inputs.hasDashAttackInput && !player.isHitBoxOpen)
         {
             Go(stateMachine.dashAttackState);
-        }
+        }*/
 
     }
 
