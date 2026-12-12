@@ -18,7 +18,7 @@ public class PlayerAnim : MonoBehaviour
     [SerializeField, Min(0f)] private float weaponOutTimeAfterAttack = 2f;
     [SerializeField] GameObject SwordObject;
     private bool isHandlingAttackAnimationLayer;
-
+    bool inAnAttackState;
     public float currentSpeed;
     public bool isJumping;
     public Vector3 moveDirection;
@@ -28,6 +28,7 @@ public class PlayerAnim : MonoBehaviour
     }
     void Update()
     {
+        inAnAttackState = playerController.PlayerSM.currentState == playerController.PlayerSM.comboState || playerController.PlayerSM.currentState == playerController.PlayerSM.dashAttackState;
         currentSpeed = Movement.currentSpeed;
         animator.SetFloat("currentSpeed", currentSpeed);
 
@@ -41,7 +42,7 @@ public class PlayerAnim : MonoBehaviour
         animator.SetBool("isJumping", isJumping);
         animator.SetBool("lockOn", Controller.TargetFndr.currentTarget);
 
-        if (playerController.PlayerSM.currentState == playerController.PlayerSM.attackState && !isHandlingAttackAnimationLayer)
+        if (inAnAttackState && !isHandlingAttackAnimationLayer)
         {
             isHandlingAttackAnimationLayer = true;
             StartCoroutine(HandleAttackAnimationLayer());
@@ -57,7 +58,7 @@ public class PlayerAnim : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < weaponOutTimeAfterAttack)
         {
-            if (playerController.PlayerSM.currentState == playerController.PlayerSM.attackState)
+            if (inAnAttackState)
             {
                 elapsed = 0f;
             }

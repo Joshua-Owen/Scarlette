@@ -15,7 +15,8 @@ public class PlayerStateMachine : MonoBehaviour
     [System.NonSerialized] public SlopeState slopeState;
     [System.NonSerialized] public DodgeState dodgeState;
     [System.NonSerialized] public HackState hackState;
-    [System.NonSerialized] public AttackState attackState;
+    [System.NonSerialized] public ComboState comboState;
+    [System.NonSerialized] public DashAttackState dashAttackState;
 
     
     private void Awake()
@@ -31,7 +32,8 @@ public class PlayerStateMachine : MonoBehaviour
         slopeState = new SlopeState(this, player);
         dodgeState = new DodgeState(this, player);
         hackState = new HackState(this, player);
-        attackState = new AttackState(this, player);
+        comboState = new ComboState(this, player);
+        dashAttackState = new DashAttackState(this, player);
     }
 
     private void Start()

@@ -1,5 +1,4 @@
 
-using Unity.Mathematics;
 using UnityEngine;
 
 
@@ -43,13 +42,18 @@ public class PlayerMovement : MonoBehaviour
     [Header("Dodge")]
     [SerializeField] float dodgeSpeed = 10;
     [SerializeField] float dodgeDuration = 0.5f;
-    
+
     public Vector3 velocity;
     public Vector3 DesiredDirection;
     public Vector3 inputDirection;
     public bool isDodging;
     public float aircontrol = 0.5f;
-    
+    [Header("Dash")]
+    public bool isLunging;
+    [SerializeField] float dashTimer;
+    [SerializeField] Vector3 dashDirection;
+    [SerializeField] float dashSpeed;
+    public float dashDecel = 60f;
     
     void Start()
     {
@@ -57,11 +61,14 @@ public class PlayerMovement : MonoBehaviour
         input = GetComponent<PlayerInputs>();
         targetFinder = cameraTransform.GetComponent<TargetFinder>();
     }
-  
 
-    
 
-#region movement    
+
+    void Update()
+    {
+        
+    }
+    #region movement    
     public void HandleMovementSetUp()
     {
         inputDirection = Vector3.ClampMagnitude(new Vector3(input.MoveInput.x, 0, input.MoveInput.y), 1f);
@@ -109,10 +116,13 @@ public class PlayerMovement : MonoBehaviour
          
     }
 
-    public void HandleIdleMovement()
+    public void HandleIdleMovement(float? decelerationOverride = null)
     {
+        isLunging = false;
+        
         var idle = new Vector3(0, velocity.y, 0);
-        velocity = Vector3.MoveTowards(velocity, idle, deceleration * Time.deltaTime);
+        var decel = decelerationOverride ?? deceleration;
+        velocity = Vector3.MoveTowards(velocity, idle, decel * Time.deltaTime);
         currentSpeed = 0;
     }
     public void HandleGroundedMovement()
@@ -149,6 +159,7 @@ public class PlayerMovement : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(attackDir), AttackRotationSpeed * Time.deltaTime);
         }
     }
+   
 #endregion
     public void HandleAirbourneMovement()
     {
@@ -220,6 +231,65 @@ public class PlayerMovement : MonoBehaviour
        dodgeDirection = input.MoveInput.sqrMagnitude > 0.1f ?
         CameraRelative(input.MoveInput).normalized :
         -transform.forward;
+    }
+    #endregion
+
+    #region attack movement
+    /* public void HandleDash()
+    {
+        var dashClipLength = GetComponent<PlayerAnim>().animator.GetCurrentAnimatorStateInfo(1).length;
+
+        dashTimer += Time.deltaTime;
+        velocity.x = dashDirection.x * dashSpeed;
+        velocity.z = dashDirection.z * dashSpeed;
+
+        if(dashTimer >= dashDuration)
+        {
+            velocity = Vector3.zero;
+        }
+        if (dashTimer >= dashClipLength)
+        {
+            playerGrounded.distanceToGround -= 0.5f;
+            isDashing = false; 
+            
+        }
+    }
+
+    public void StartDash()
+    {
+        isDashing = true;
+        dashTimer = 0f;
+
+        playerGrounded.distanceToGround += 0.5f; 
+
+       dashDirection = transform.forward;
+    }*/
+
+    public void HandleAttackLunge(float speed)
+    {
+        isLunging = true;
+        var target = targetFinder.currentTarget;
+        var dir = transform.forward;
+        if (target != null)
+        {
+            var stopDistance = GetComponent<CharacterController>().radius - target.GetComponent<CapsuleCollider>().radius + 0.2f;
+            var toTarget = target.position - transform.position;
+            toTarget.y = 0;
+        
+            if (toTarget.magnitude < stopDistance)
+            {
+                velocity.x = 0f;
+                velocity.z = 0f;
+                isLunging = false;
+            }
+        
+            dir = toTarget.normalized;
+        }
+
+        velocity.x = dir.x * speed;
+        velocity.z = dir.z * speed;
+
+        
     }
 
     #endregion

@@ -48,6 +48,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
   hitCollider: {fileID: 6062518401171215430}
   ownHealth: {fileID: 0}
+  isHitBoxOpen: 0
+  hitBoxBase: {fileID: 0}
+  hitBoxTip: {fileID: 0}
+  hitBoxRadius: 0
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &8532902464281539108
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,7 +220,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 2
-  m_Radius: 0.03
-  m_Height: 0.052
+  m_Radius: 0.1
+  m_Height: 0.06
   m_Direction: 2
   m_Center: {x: -0.000000008250487, y: 0.00000005024208, z: 0.038}

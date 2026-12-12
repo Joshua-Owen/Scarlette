@@ -9,7 +9,7 @@ public class enemyController : MonoBehaviour
     [SerializeField] float lookDistance = 0f;
     [SerializeField] float LookRotationSpeed = 100f;
     [SerializeField] LayerMask playerLayer;
-    Transform playerTransform;
+    public Transform playerTransform;
   
     void Update()
     {

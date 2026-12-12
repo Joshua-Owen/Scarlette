@@ -1,5 +1,6 @@
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
-
+public enum AttackType {Light, Heavy, Dash}
 [CreateAssetMenu(fileName = "AttackData", menuName = "Combat/AttackData")]
 public class AttackData : ScriptableObject
 {
@@ -7,6 +8,16 @@ public class AttackData : ScriptableObject
     public float damage = 10f;
     public float staggerDamage = 5f;
     public bool canBeParried = true;
-    public float comboWindowStart = 0.4f;
-    public float duration = 0.6f;
+    public float duration => animationState.length;
+    public float speed = 1f;
+    public float lungeSpeed = 4f;
+    [Range(0f, 1f)] public float lungeStart = 0.1f;
+    [Range(0f, 1f)] public float lungeEnd = 0.35f;
+    
+    [Range(0f, 1f)] public float attackTimerBufferPercentage = 0.8f;
+    public AttackType type;
+    public AttackData nextOnLight;
+    public AttackData nextOnHeavy;
+
+
 }
