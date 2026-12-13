@@ -81,9 +81,10 @@ public class PlayerInputs : MonoBehaviour
     void ReadSwitchTargetInputLeft() => SwitchTargetInputLeft = switchTargetLeftAction.WasPerformedThisFrame();
     void ReadSwitchTargetInputRight() => SwitchTargetInputRight = switchTargetRightAction.WasPressedThisFrame();
     void ReadDodgeInput() => DodgePressed = dodgeAction.WasPressedThisFrame();
-    void ReadLightAttackInput() => hasLightAttackInput = lightAttackAction.WasReleasedThisFrame();
-    void ReadHeavyAttackInput() => hasHeavyAttackInput = heavyAttackAction.WasPerformedThisFrame();
-    void ReadDashAttackInput() => hasDashAttackInput = dashAttackAction.WasPerformedThisFrame();
+    void ReadLightAttackInput() => hasLightAttackInput = lightAttackAction.WasPressedThisFrame();
+    void ReadHeavyAttackInput() => hasHeavyAttackInput = heavyAttackAction.WasPressedThisFrame();
+    void ReadDashAttackInput() => hasDashAttackInput = dashAttackAction.WasPressedThisFrame();
+
 
     void ReadHackToggle()
     {

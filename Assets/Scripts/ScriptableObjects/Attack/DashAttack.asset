@@ -20,7 +20,7 @@ MonoBehaviour:
   lungeSpeed: 20
   lungeStart: 0.139
   lungeEnd: 0.168
-  attackTimerBufferPercentage: 0.8
+  attackTimerBufferPercentage: 0.698
   type: 2
-  nextOnLight: {fileID: 0}
-  nextOnHeavy: {fileID: 0}
+  nextOnLight: {fileID: 11400000, guid: 4a7e32eb9df367d4a85298177c8a6c4c, type: 2}
+  nextOnHeavy: {fileID: 11400000, guid: 42285208bde43c444949e7be35cd06d6, type: 2}

@@ -401,7 +401,7 @@ BlendTree:
     m_DirectBlendParameter: currentSpeed
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 817664c88eabd2348b60194da9d9ff38, type: 2}
+    m_Motion: {fileID: 7400000, guid: 6102000be0dcb3147bc99328c43fde70, type: 2}
     m_Threshold: 1
     m_Position: {x: 0, y: 0.5}
     m_TimeScale: 1
@@ -1163,9 +1163,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.3842466
-  m_TransitionOffset: 0.119330384
-  m_ExitTime: 0.9885199
+  m_TransitionDuration: 0.53493905
+  m_TransitionOffset: 0.03561224
+  m_ExitTime: 0.92484707
   m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -1213,9 +1213,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.25
-  m_TransitionOffset: 0
-  m_ExitTime: 0.90763545
+  m_TransitionDuration: 0.1372577
+  m_TransitionOffset: 0.06263473
+  m_ExitTime: 0.97027004
   m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0

@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Reflection.Metadata;
-using NUnit.Framework;
+
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class PlayerController : MonoBehaviour
 {
