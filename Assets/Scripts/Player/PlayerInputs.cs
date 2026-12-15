@@ -22,6 +22,9 @@ public class PlayerInputs : MonoBehaviour
     public bool hasLightAttackInput { get; private set;}
     public bool hasDashAttackInput { get; private set;}
     public bool hasHeavyAttackInput { get; private set;}
+    [SerializeField] float heavyHoldThreshold = 0.25f;
+    float heavyHoldTime;
+    bool heavyWasHeld;
     void Start()
     {
         moveAction = InputSystem.actions.FindAction("Player/Move");
@@ -65,8 +68,8 @@ public class PlayerInputs : MonoBehaviour
         ReadHackToggle();
         ReadHackInput();
         ReadLightAttackInput();
-        ReadDashAttackInput();
         ReadHeavyAttackInput();
+        ReadDashAttackInput();
         ReadHackConfirmAction();
     }
 
@@ -82,8 +85,40 @@ public class PlayerInputs : MonoBehaviour
     void ReadSwitchTargetInputRight() => SwitchTargetInputRight = switchTargetRightAction.WasPressedThisFrame();
     void ReadDodgeInput() => DodgePressed = dodgeAction.WasPressedThisFrame();
     void ReadLightAttackInput() => hasLightAttackInput = lightAttackAction.WasPressedThisFrame();
-    void ReadHeavyAttackInput() => hasHeavyAttackInput = heavyAttackAction.WasPressedThisFrame();
-    void ReadDashAttackInput() => hasDashAttackInput = dashAttackAction.WasPressedThisFrame();
+    void ReadDashAttackInput() => hasDashAttackInput |= dashAttackAction.WasPerformedThisFrame();
+    void ReadHeavyAttackInput()
+    {
+        hasHeavyAttackInput = false;
+        hasDashAttackInput = false;
+
+        if (heavyAttackAction.WasPressedThisFrame())
+        {
+            heavyHoldTime = 0f;
+            heavyWasHeld = false;
+        }
+
+        if (heavyAttackAction.IsPressed())
+        {
+            heavyHoldTime += Time.deltaTime;
+
+            if (heavyHoldTime >= heavyHoldThreshold)
+            {
+                heavyWasHeld = true;
+                hasDashAttackInput = true;
+            }
+        }
+
+        if (heavyAttackAction.WasReleasedThisFrame())
+        {
+            if (!heavyWasHeld)
+            {
+                hasHeavyAttackInput = true;
+            }
+
+            heavyHoldTime = 0f;
+            heavyWasHeld = false;
+        }
+    }
 
 
     void ReadHackToggle()

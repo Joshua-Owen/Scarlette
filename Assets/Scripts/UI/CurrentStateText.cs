@@ -1,20 +1,34 @@
 using TMPro;
 using UnityEngine;
 
+[RequireComponent(typeof(TextMeshProUGUI))]
 public class CurrentStateText : MonoBehaviour
 {
     [SerializeField] PlayerStateMachine playerStateMachine;
     public PlayerStateMachine StateMachine => playerStateMachine;
     TextMeshProUGUI text;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    void Awake()
     {
         text = GetComponent<TextMeshProUGUI>();
+
+        if (playerStateMachine == null)
+        {
+            Debug.LogError("Player State Machine is not assigned.", this);
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        text.text = $"current state: {StateMachine.currentState.ToString()}";
+        if (playerStateMachine == null)
+        {
+            text.text = "current state: unavailable";
+            return;
+        }
+
+        var currentState = playerStateMachine.currentState;
+        text.text = currentState == null
+            ? "current state: initializing"
+            : $"current state: {currentState}";
     }
 }

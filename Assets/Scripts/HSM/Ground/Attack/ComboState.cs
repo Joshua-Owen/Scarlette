@@ -33,15 +33,20 @@ public class ComboState : GroundedState
         {
             player.Movement.HandleIdleMovement(attack.type == AttackType.Dash ? player.Movement.dashDecel : null);
         }
-
         if (player.Combat.attackTimer < 0.15f)
         {
             player.Movement.HandleRotation(1200f);
             
         }
         var combat = player.Combat;
-        combat.AttackTick(player.Inputs.hasLightAttackInput, player.Inputs.hasHeavyAttackInput);
+        combat.AttackTick(player.Inputs.hasLightAttackInput, player.Inputs.hasHeavyAttackInput, player.Inputs.hasDashAttackInput);
 
+        // if(!player.Stamina.EnoughStamina(attack.stamina))
+        // {
+        //      Go(player.isMoving ? stateMachine.moveState : stateMachine.idleState);
+        //      return;
+        // }
+       
         if( combat.attackBuffered && combat.inChainWindow && combat.HasNextAttack)
         {
             combat.NextAttack();

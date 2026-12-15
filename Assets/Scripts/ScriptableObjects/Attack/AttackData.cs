@@ -5,11 +5,13 @@ public class AttackData : ScriptableObject
 {
     public AnimationClip animationState;
     public float damage = 10f;
+    public float stamina = 10f;
     public float staggerDamage = 5f;
     public bool canBeParried = true;
     public float duration => animationState.length;
     public float speed = 1f;
     public float lungeSpeed = 4f;
+    public float HitStopDuration = 0.06f;
     [Range(0f, 1f)] public float lungeStart = 0.1f;
     [Range(0f, 1f)] public float lungeEnd = 0.35f;
     
@@ -17,6 +19,7 @@ public class AttackData : ScriptableObject
     public AttackType type;
     public AttackData nextOnLight;
     public AttackData nextOnHeavy;
+    public AttackData nextOnDash;
 
 
 }

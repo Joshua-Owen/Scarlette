@@ -1,8 +1,11 @@
 
+using System;
 using UnityEngine;
 
 public class PlayerCombat : MonoBehaviour
 {
+    
+    [SerializeField] Stamina stamina;
     //public int comboIndex { get; private set;}
     public float attackTimer { get; private set;}
     //public bool attackBuffered { get; private set;}
@@ -21,7 +24,7 @@ public class PlayerCombat : MonoBehaviour
     AttackType? bufferedInput;
     //[SerializeField] AttackData[] lightCombo;
     [SerializeField] Animator playerAnim;
-    
+   
     public void StartCombo(AttackType input)
     {
         //BeginAttack(input == AttackType.Light ? lightOpener : heavyOpener);
@@ -40,7 +43,16 @@ public class PlayerCombat : MonoBehaviour
 
     AttackData GetNextAttack()
     {
-       return  bufferedInput.HasValue ? (bufferedInput.Value == AttackType.Light ? Current.nextOnLight : Current.nextOnHeavy) : null;
+                
+
+        return bufferedInput switch
+        {
+            AttackType.Light => Current.nextOnLight,
+            AttackType.Heavy => Current.nextOnHeavy,
+            AttackType.Dash => Current.nextOnDash,
+            _ => null
+        };
+    
     }
 
     
@@ -63,11 +75,14 @@ public class PlayerCombat : MonoBehaviour
     void BeginAttack(AttackData attack)
     {
         Current = attack;
+
         attackTimer = 0f;
         bufferedInput = null;
+
+        stamina.StartStaminaReduction(Current.stamina);
     }
 
-    public void AttackTick(bool lightPressed, bool heavyPressed)
+    public void AttackTick(bool lightPressed, bool heavyPressed, bool dashPressed)
     {
         attackTimer += Time.deltaTime;
 
@@ -79,9 +94,11 @@ public class PlayerCombat : MonoBehaviour
         {
             bufferedInput = AttackType.Heavy;
         }
+        if (dashPressed)
+        {
+            bufferedInput = AttackType.Dash;
+        }
     }
-    public void HandleAttack()
-    {
-        
-    }
+
+
 }

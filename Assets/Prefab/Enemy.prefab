@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1dddbc308cb5845bdf9fd568e20fe2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 9999
+  maxHealth: 10
 --- !u!54 &8751237342252769518
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -184,7 +184,7 @@ MonoBehaviour:
   animator: {fileID: 2186215761142996042}
   enemy: {fileID: 3095181524853956409}
   KnockbackStrength: 2
-  player: {fileID: 0}
+  player: {fileID: 7286659727565783757, guid: 49b2155491d67f641902181fd1223a08, type: 3}
 --- !u!114 &3095181524853956409
 MonoBehaviour:
   m_ObjectHideFlags: 0

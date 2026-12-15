@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: Light 3
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   animationState: {fileID: 7400000, guid: c8c1dd54d8782354f8589c436a612727, type: 2}
-  damage: 250
+  damage: 3
   staggerDamage: 5
   canBeParried: 0
   speed: 1.21
   lungeSpeed: 4
   lungeStart: 0.1
   lungeEnd: 0.221
-  attackTimerBufferPercentage: 0.8
+  attackTimerBufferPercentage: 0.669
   type: 0
   nextOnLight: {fileID: 0}
   nextOnHeavy: {fileID: 0}
+  nextOnDash: {fileID: 0}

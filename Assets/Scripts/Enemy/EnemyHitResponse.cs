@@ -1,13 +1,18 @@
-
 using UnityEngine;
 
 public class EnemyHitResponse : MonoBehaviour
 {
     [SerializeField] Health health;
     [SerializeField] Animator animator;
+    public Animator Animator => animator;
+
     [SerializeField] enemyController enemy;
     [SerializeField] float KnockbackStrength = 1f;
     [SerializeField] Transform player;
+
+    Rigidbody rb;
+
+    void Awake() => rb = GetComponent<Rigidbody>();
     void OnEnable()
     {
         health.Damaged += OnDamaged;
@@ -24,7 +29,8 @@ public class EnemyHitResponse : MonoBehaviour
     {
         Debug.Log($"Hit for {amount}hp");
         Knockback();
-        if(animator) animator.SetTrigger("Hit");
+        if (health.CurrentHealth <= 0) return;
+        if(animator) animator. CrossFadeInFixedTime("Flinch", 0.05f);
 
     }
 
@@ -34,11 +40,12 @@ public class EnemyHitResponse : MonoBehaviour
         knockBackDir.y = 0;
         knockBackDir.Normalize();
         
-        enemy.GetComponent<Rigidbody>().AddForce(knockBackDir * KnockbackStrength, ForceMode.Impulse);
+        rb.AddForce(knockBackDir * KnockbackStrength, ForceMode.Impulse);
     }
     void OnDied()
     {
-        animator.CrossFade("Dead", 0.05f);
+        animator.CrossFadeInFixedTime("Dead", 0.05f);
+        enemy.enabled = false;
     }
     public void RemoveGameObject() =>  Destroy(health.gameObject);
 }

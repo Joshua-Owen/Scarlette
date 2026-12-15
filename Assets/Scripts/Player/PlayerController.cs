@@ -22,6 +22,8 @@ public class PlayerController : MonoBehaviour
     public PlayerAnim Anim => playerAnim;
     [SerializeField] PlayerCombat playerCombat;
     public PlayerCombat Combat => playerCombat;
+    [SerializeField] Stamina playerStamina;
+    public Stamina Stamina => playerStamina;
     [SerializeField] Hitbox weaponHitBox;
     
     public bool isGrounded;

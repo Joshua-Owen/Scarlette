@@ -4,10 +4,12 @@ using UnityEngine;
 public class Hitbox : MonoBehaviour
 {
     [SerializeField] Health ownHealth;
+    [SerializeField] HitStop hitStop;
+    [SerializeField] Animator playerAnimator;
     public bool isHitBoxOpen;
     AttackData currentAttack;
     readonly HashSet<Hurtbox> alreadyHit = new();
-    
+    [SerializeField] float freezeDuration = 0.06f;
     [SerializeField] Transform hitBoxBase;
     [SerializeField] Transform hitBoxTip;
     [SerializeField] float  hitBoxRadius;
@@ -60,7 +62,9 @@ public class Hitbox : MonoBehaviour
                 if(!alreadyHit.Add(hurtbox)) continue;
 
                 hurtbox.ReceiveHit(currentAttack);
-                
+                var enemyResponse = hurtbox.Owner.GetComponentInChildren<EnemyHitResponse>();
+                var enemyAnimator = enemyResponse ? enemyResponse.Animator : null;
+                hitStop.Freeze(playerAnimator, enemyAnimator, currentAttack.HitStopDuration );
             }
         
         }

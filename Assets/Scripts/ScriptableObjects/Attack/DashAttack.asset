@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: DashAttack
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   animationState: {fileID: 7400000, guid: 30db00c29fc52154890a1f0e2f159eed, type: 2}
-  damage: 10
+  damage: 2
+  stamina: 25
   staggerDamage: 5
   canBeParried: 1
   speed: 1.2
@@ -24,3 +25,4 @@ MonoBehaviour:
   type: 2
   nextOnLight: {fileID: 11400000, guid: 4a7e32eb9df367d4a85298177c8a6c4c, type: 2}
   nextOnHeavy: {fileID: 11400000, guid: 42285208bde43c444949e7be35cd06d6, type: 2}
+  nextOnDash: {fileID: 0}
