@@ -81,7 +81,7 @@ public class PlayerAnim : MonoBehaviour
         SwordObject.SetActive(false);
         isHandlingAttackAnimationLayer = false;
     }
-    public void HitboxOpen() => weaponHitBox.Open(combat.Current);
+    public void HitboxOpen() => weaponHitBox.Open(combat.Current, combat.currentAttackDamage);
     public void HitboxClose() => weaponHitBox.Close();
 
 

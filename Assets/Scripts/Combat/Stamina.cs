@@ -6,9 +6,10 @@ public class Stamina : MonoBehaviour
 {
     [SerializeField] float maxStamina = 100f;
     [SerializeField] Slider staminaBar;
-    public float currentStamina { get; private set;}
     [SerializeField] PlayerCombat combat;
-    [SerializeField] float staminaRate;
+    [SerializeField] float staminaRate = 30f;
+    public float CurrentStamina { get; private set;}
+    public bool HasStamina => CurrentStamina >= 1f;
     public event Action<float> StaminaChanged;
     float regenTimer;
      void OnEnable()
@@ -25,9 +26,10 @@ public class Stamina : MonoBehaviour
     }
     void Awake()
     {
-        currentStamina = maxStamina;
+        CurrentStamina = maxStamina;
         staminaBar.maxValue = maxStamina;
         staminaBar.minValue = 0;
+        staminaBar.value = CurrentStamina;
         
     }
    
@@ -40,7 +42,7 @@ public class Stamina : MonoBehaviour
         }
 
         StaminaRegen();
-        StaminaBarRegen();
+        //StaminaBarRegen();
     }
     public void ReduceStaminaBar(float amount)
     {
@@ -48,9 +50,9 @@ public class Stamina : MonoBehaviour
     }
     public void ReduceStamina(float amount)
     {
-        if(currentStamina <= 0f) return;
+        if(CurrentStamina <= 0f) return;
 
-        currentStamina -= amount;
+        CurrentStamina -= amount;
 
         
         /*if(currentStamina < amount)
@@ -63,29 +65,35 @@ public class Stamina : MonoBehaviour
         
     }
 
-    public bool EnoughStamina(float amount) => currentStamina >= amount;
+    public bool EnoughStamina(float amount) => CurrentStamina >= amount;
 
     public void StartStaminaReduction(float amount)
     {
-        regenTimer = combat.Current.duration * combat.Current.speed;
-        
-        
-        StaminaChanged?.Invoke(amount);
+        //regenTimer = combat.Current.duration * combat.Current.speed;
+        regenTimer = combat.attackDuration;
+        CurrentStamina = Mathf.Max(0f, CurrentStamina - amount);
+        RefreshBar();
     }
     
     public void StaminaRegen()
     {
-        if( currentStamina >= maxStamina) return;
+        if( CurrentStamina >= maxStamina) return;
 
-        currentStamina = Mathf.Clamp(currentStamina + (staminaRate * Time.deltaTime),1, maxStamina);
-        
+        CurrentStamina = Mathf.Min(maxStamina, CurrentStamina + staminaRate * Time.deltaTime);
+        RefreshBar();
+    }
+
+    void RefreshBar()
+    {
+        staminaBar.value = CurrentStamina;
+        //StaminaChanged?.Invoke(CurrentStamina);
     }
     public void StaminaBarRegen()
     {
-        if( currentStamina >= maxStamina) return;
-        if( currentStamina >= maxStamina) return;
+        if( CurrentStamina >= maxStamina) return;
+        if( CurrentStamina >= maxStamina) return;
         
-        staminaBar.value = Mathf.Clamp(currentStamina + (staminaRate * Time.deltaTime),1, maxStamina);
+        staminaBar.value = Mathf.Clamp(CurrentStamina + (staminaRate * Time.deltaTime),1, maxStamina);
         
     }
 }

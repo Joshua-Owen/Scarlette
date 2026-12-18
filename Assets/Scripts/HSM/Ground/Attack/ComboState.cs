@@ -11,7 +11,14 @@ public class ComboState : GroundedState
         
         var attackType = player.Inputs.hasDashAttackInput ? AttackType.Dash 
             : (player.Inputs.hasLightAttackInput ? AttackType.Light : AttackType.Heavy);
-        player.Combat.StartCombo(attackType);
+        
+        if(!player.Combat.StartCombo(attackType))
+        {
+            Go(player.isMoving ? stateMachine.moveState : stateMachine.idleState);
+            return;
+        }
+        //player.Combat.StartCombo(attackType);
+        
         player.Movement.FaceAttackDirection();
         PlayCurrentAttack(); 
         
@@ -22,7 +29,7 @@ public class ComboState : GroundedState
     {
         base.Update();
         var attack = player.Combat.Current;
-        float t = player.Combat.attackTimer / attack.duration;
+        float t = player.Combat.attackTimer / player.Combat.attackDuration;
         player.Movement.HandleMovementSetUp();
 
         if (t >= attack.lungeStart && t <= attack.lungeEnd)
@@ -49,9 +56,12 @@ public class ComboState : GroundedState
        
         if( combat.attackBuffered && combat.inChainWindow && combat.HasNextAttack)
         {
-            combat.NextAttack();
-            PlayCurrentAttack();
-            return;
+            if(combat.NextAttack())
+            {
+                PlayCurrentAttack();
+                return;
+                
+            }
         }  
         if (combat.IsFinished)
         {

@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 607e180d17794b54e9f8a37358638b6d, type: 3}
-  m_Name: Heavy 1
+  m_Name: Heavy 4
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
-  animationState: {fileID: 7400000, guid: 913bc7e1472d90542a767e1d129659fc, type: 2}
-  damage: 2
+  animationState: {fileID: 7400000, guid: 3bf4ed60e10518e48943c65b4cae0abb, type: 2}
+  damage: 4
   stamina: 10
   staggerDamage: 5
   canBeParried: 1
-  speed: 0.7
+  speed: 0.8
   lungeSpeed: 4
-  HitStopDuration: 0.15
-  lungeStart: 0
-  lungeEnd: 0
+  HitStopDuration: 0.2
+  lungeStart: 0.111
+  lungeEnd: 0.339
   attackTimerBufferPercentage: 0.8
   type: 1
-  nextOnLight: {fileID: 11400000, guid: 59b6a0e4194926d48910f0f4b2579323, type: 2}
-  nextOnHeavy: {fileID: 11400000, guid: 42285208bde43c444949e7be35cd06d6, type: 2}
+  nextOnLight: {fileID: 0}
+  nextOnHeavy: {fileID: 0}
   nextOnDash: {fileID: 0}

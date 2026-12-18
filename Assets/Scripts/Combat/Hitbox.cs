@@ -16,12 +16,13 @@ public class Hitbox : MonoBehaviour
     [SerializeField] LayerMask enemyLayer;
     Vector3 prevBase, prevTip;
     readonly Collider[] results = new Collider[16];
-
-    public void Open(AttackData attack)
+    float attackDamage;
+    public void Open(AttackData attack, float attackDamage)
     {
         
     Debug.Log($"Hitbox.Open on {name}", this);
         currentAttack = attack;
+        this.attackDamage = attackDamage;
         alreadyHit.Clear();
         //debugStamps.Clear();
         prevBase = hitBoxBase.position;
@@ -61,7 +62,7 @@ public class Hitbox : MonoBehaviour
                 if (hurtbox.Owner == ownHealth) continue;
                 if(!alreadyHit.Add(hurtbox)) continue;
 
-                hurtbox.ReceiveHit(currentAttack);
+                hurtbox.ReceiveHit(attackDamage);
                 var enemyResponse = hurtbox.Owner.GetComponentInChildren<EnemyHitResponse>();
                 var enemyAnimator = enemyResponse ? enemyResponse.Animator : null;
                 hitStop.Freeze(playerAnimator, enemyAnimator, currentAttack.HitStopDuration );

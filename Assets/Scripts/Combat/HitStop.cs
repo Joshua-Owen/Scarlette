@@ -10,15 +10,13 @@ public class HitStop : MonoBehaviour
 
     IEnumerator FreezeRoutine(Animator a,Animator b, float duration)
     {
-        float aSpeed = a ? a.speed : 1f;
-        float bSpeed = b ? b.speed : 1f;
 
         if (a) a.speed = 0f;
         if (b) b.speed = 0f;
 
         yield return new WaitForSecondsRealtime(duration);
 
-        if (a) a.speed = aSpeed;
-        if (b) b.speed = bSpeed;
+        if (a) a.speed = 1f;
+        if (b) b.speed = 1f;
     }
 }

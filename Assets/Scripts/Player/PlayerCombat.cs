@@ -1,5 +1,4 @@
 
-using System;
 using UnityEngine;
 
 public class PlayerCombat : MonoBehaviour
@@ -9,7 +8,8 @@ public class PlayerCombat : MonoBehaviour
     //public int comboIndex { get; private set;}
     public float attackTimer { get; private set;}
     //public bool attackBuffered { get; private set;}
-
+    [SerializeField] float damageReductionMultiplier = 2f;
+    public float currentAttackDamage = 0f;
     public AttackData Current /*=> lightCombo[comboIndex]*/;
     public AttackData lightOpener;
     public AttackData heavyOpener;
@@ -25,10 +25,10 @@ public class PlayerCombat : MonoBehaviour
     //[SerializeField] AttackData[] lightCombo;
     [SerializeField] Animator playerAnim;
    
-    public void StartCombo(AttackType input)
+    public bool StartCombo(AttackType input)
     {
         //BeginAttack(input == AttackType.Light ? lightOpener : heavyOpener);
-        BeginAttack (input switch
+        return BeginAttack (input switch
         {
             AttackType.Dash => dashAttack,
             AttackType.Light => lightOpener,
@@ -36,9 +36,9 @@ public class PlayerCombat : MonoBehaviour
         });
     }
     
-    public void NextAttack()
+    public bool NextAttack()
     { 
-        BeginAttack(GetNextAttack());
+        return BeginAttack(GetNextAttack());
     }
 
     AttackData GetNextAttack()
@@ -72,7 +72,7 @@ public class PlayerCombat : MonoBehaviour
         //Debug.Log($"combo index: {comboIndex}");
         BeginAttack();
     }*/
-    void BeginAttack(AttackData attack)
+    /*void BeginAttack(AttackData attack)
     {
         Current = attack;
 
@@ -80,6 +80,26 @@ public class PlayerCombat : MonoBehaviour
         bufferedInput = null;
 
         stamina.StartStaminaReduction(Current.stamina);
+    }*/
+    bool BeginAttack(AttackData attack)
+    {
+        if(attack == null) return false;
+        if(!stamina.HasStamina)
+        {
+            bufferedInput = null;
+            return false;
+        } 
+
+        Current = attack;
+        
+        var damageReduction = attack.damage / damageReductionMultiplier;
+        currentAttackDamage = stamina.CurrentStamina < attack.stamina ? damageReduction : attack.damage;
+
+        attackTimer = 0f;
+        bufferedInput = null;
+        
+        stamina.StartStaminaReduction(Current.stamina);
+        return true;
     }
 
     public void AttackTick(bool lightPressed, bool heavyPressed, bool dashPressed)
