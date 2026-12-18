@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Heavy 4
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   animationState: {fileID: 7400000, guid: 3bf4ed60e10518e48943c65b4cae0abb, type: 2}
-  damage: 4
+  damage: 35
   stamina: 10
   staggerDamage: 5
   canBeParried: 1

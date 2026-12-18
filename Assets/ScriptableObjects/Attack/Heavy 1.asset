@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Heavy 1
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   animationState: {fileID: 7400000, guid: 913bc7e1472d90542a767e1d129659fc, type: 2}
-  damage: 2
+  damage: 15
   stamina: 10
   staggerDamage: 5
   canBeParried: 1
-  speed: 0.7
+  speed: 0.5
   lungeSpeed: 4
   HitStopDuration: 0.15
-  lungeStart: 0.614
+  lungeStart: 0.48
   lungeEnd: 0.795
   attackTimerBufferPercentage: 0.8
   type: 1

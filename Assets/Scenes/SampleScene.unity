@@ -2432,6 +2432,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8194559571493970256, guid: 49b2155491d67f641902181fd1223a08, type: 3}
+      propertyPath: maxStamina
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8194559571493970256, guid: 49b2155491d67f641902181fd1223a08, type: 3}
+      propertyPath: staminaRate
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

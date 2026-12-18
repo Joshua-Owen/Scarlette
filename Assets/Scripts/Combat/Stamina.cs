@@ -7,6 +7,7 @@ public class Stamina : MonoBehaviour
     [SerializeField] float maxStamina = 100f;
     [SerializeField] Slider staminaBar;
     [SerializeField] PlayerCombat combat;
+    [SerializeField] float regenTimerBuffer = 2f;
     [SerializeField] float staminaRate = 30f;
     public float CurrentStamina { get; private set;}
     public bool HasStamina => CurrentStamina >= 1f;
@@ -70,7 +71,7 @@ public class Stamina : MonoBehaviour
     public void StartStaminaReduction(float amount)
     {
         //regenTimer = combat.Current.duration * combat.Current.speed;
-        regenTimer = combat.attackDuration;
+        regenTimer = combat.attackDuration + regenTimerBuffer;
         CurrentStamina = Mathf.Max(0f, CurrentStamina - amount);
         RefreshBar();
     }

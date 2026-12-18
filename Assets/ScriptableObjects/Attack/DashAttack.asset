@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: DashAttack
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   animationState: {fileID: 7400000, guid: 30db00c29fc52154890a1f0e2f159eed, type: 2}
-  damage: 2
+  damage: 20
   stamina: 25
   staggerDamage: 5
   canBeParried: 1
   speed: 1.2
   lungeSpeed: 20
+  HitStopDuration: 0.06
   lungeStart: 0.139
   lungeEnd: 0.168
   attackTimerBufferPercentage: 0.698
