@@ -8,7 +8,7 @@ public class Stagger : MonoBehaviour
     [SerializeField] Transform player;
 
     [SerializeField] Health health; 
-    float maxStagger = 100f;
+    [SerializeField] float maxStagger = 100f;
     public float currentStagger {get; private set;}
     [SerializeField] float staggerRefreshRate= 3f;
     [SerializeField] float staggerThreshold = 4f;
@@ -82,7 +82,7 @@ public class Stagger : MonoBehaviour
     }
     public void ApplyStaggerDamage(float amount, AttackType currentType)
     {
-       
+        if (health.CurrentHealth <= 0f) return;
         //currentStagger -= amount; 
         currentStagger = Mathf.Clamp(currentStagger -= amount, 0, maxStagger);
         RefreshStaggerBar();

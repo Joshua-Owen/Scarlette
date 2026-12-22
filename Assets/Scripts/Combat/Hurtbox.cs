@@ -7,7 +7,10 @@ public class Hurtbox : MonoBehaviour
     public Health HealthOwner => health;
     [SerializeField] Stagger stagger;
     public Stagger StaggerOwner => stagger;
-
+    void Awake()
+    {
+        playerTf = FindAnyObjectByType<PlayerController>().transform;
+    }
     public void ReceiveHit(float attackDamage, float knockbackStrength, float staggerDamage, bool canKnockdown, AttackType currentType)
     {
         HealthOwner.TakeDamage(attackDamage);
