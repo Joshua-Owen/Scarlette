@@ -54,7 +54,7 @@ public class EnemyHitResponse : MonoBehaviour
     private IEnumerator KnockbackClip(float strength, HitPosition hitPosition, bool canKnockdown)
     {
         
-        if(animator)
+        if(animator && !health.isDead)
         {
           
             if (stagger.currentStagger < KnockdownThreshold && canKnockdown)
@@ -96,6 +96,7 @@ public class EnemyHitResponse : MonoBehaviour
     }
     void OnDied()
     {   
+        
         isKnockedDown = false;
         isHit = false;
         animator.CrossFadeInFixedTime("Dead", 0.05f);

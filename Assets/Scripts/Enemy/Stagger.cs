@@ -1,8 +1,7 @@
 using System;
-using System.Collections;
-using System.Reflection.Metadata.Ecma335;
-using UnityEditor.Timeline.Actions;
+
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Stagger : MonoBehaviour
 {
@@ -21,10 +20,17 @@ public class Stagger : MonoBehaviour
     public bool canKnockdown;
     public event Action Staggered;
     public bool isStaggered = false;
-        void Start()
+
+
+    [SerializeField] Slider staggerBar;
+    
+    void Start()
     {
         rb = GetComponent<Rigidbody>();
         currentStagger = maxStagger;
+        staggerBar.maxValue = maxStagger;
+        staggerBar.minValue = 0;
+        staggerBar.value = currentStagger;
     }
 
     void OnEnable()
@@ -40,6 +46,7 @@ public class Stagger : MonoBehaviour
     void LateUpdate()
     {
         StaggerRegen();
+        
     }
 
     public void ApplyKnockback(float knockbackStrength, HitPosition hitPosition, bool canKnockdown)
@@ -62,17 +69,23 @@ public class Stagger : MonoBehaviour
         if(currentStagger >= maxStagger) return;
 
         currentStagger = Mathf.Min(maxStagger, currentStagger + staggerRefreshRate * Time.deltaTime);
+        RefreshStaggerBar();
     }
     public void ResetStagger()
     {
         currentStagger = maxStagger;
         isStaggered = false;
     }
+    void RefreshStaggerBar()
+    {
+        staggerBar.value = currentStagger;
+    }
     public void ApplyStaggerDamage(float amount, AttackType currentType)
     {
        
         //currentStagger -= amount; 
         currentStagger = Mathf.Clamp(currentStagger -= amount, 0, maxStagger);
+        RefreshStaggerBar();
         Debug.Log($"Stagger damage is {currentStagger}") ;
         if (currentStagger < staggerThreshold && currentType == AttackType.Heavy && !isStaggered)
         {
