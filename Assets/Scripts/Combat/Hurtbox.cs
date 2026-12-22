@@ -8,11 +8,12 @@ public class Hurtbox : MonoBehaviour
     [SerializeField] Stagger stagger;
     public Stagger StaggerOwner => stagger;
 
-    public void ReceiveHit(float attackDamage, float knockbackStrength, float staggerDamage)
+    public void ReceiveHit(float attackDamage, float knockbackStrength, float staggerDamage, bool canKnockdown, AttackType currentType)
     {
         HealthOwner.TakeDamage(attackDamage);
-        StaggerOwner.ApplyStaggerDamage(staggerDamage);
-        StaggerOwner.ApplyKnockback(knockbackStrength, GetHitPosition());
+        StaggerOwner.ApplyStaggerDamage(staggerDamage, currentType);
+        StaggerOwner.ApplyKnockback(knockbackStrength, GetHitPosition(), canKnockdown);
+        
     }
      HitPosition GetHitPosition()
     {

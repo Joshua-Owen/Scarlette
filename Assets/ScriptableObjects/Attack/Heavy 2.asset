@@ -17,7 +17,8 @@ MonoBehaviour:
   stamina: 10
   staggerDamage: 5
   canBeParried: 1
-  KnockbackStrength: 0
+  KnockbackStrength: 0.8
+  canKnockdown: 0
   speed: 0.6
   lungeSpeed: 5
   HitStopDuration: 0.15

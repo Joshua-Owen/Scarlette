@@ -19,14 +19,19 @@ public class Hitbox : MonoBehaviour
     float staggerDamage;
     float attackKnockback;
     float attackDamage;
-    public void Open(AttackData attack, float damage, float knockbackStrength, float staggerDamage)
+    bool canKnockdown;
+    
+    public void Open(AttackData attack, float damage, float knockbackStrength, float staggerDamage, bool canKnockdown, AttackType attackType)
     {
         
-    Debug.Log($"Hitbox.Open on {name}", this);
+        Debug.Log($"Hitbox.Open on {name}", this);
         currentAttack = attack;
         attackDamage = damage;
         this.staggerDamage = staggerDamage;
         attackKnockback = knockbackStrength;
+        this.canKnockdown = canKnockdown; 
+       
+        
         alreadyHit.Clear();
         //debugStamps.Clear();
         prevBase = hitBoxBase.position;
@@ -66,7 +71,7 @@ public class Hitbox : MonoBehaviour
                 if (hurtbox.HealthOwner == ownHealth) continue;
                 if(!alreadyHit.Add(hurtbox)) continue;
 
-                hurtbox.ReceiveHit(attackDamage, attackKnockback, staggerDamage);
+                hurtbox.ReceiveHit(attackDamage, attackKnockback, staggerDamage, canKnockdown, currentAttack.type);
                 var enemyResponse = hurtbox.HealthOwner.GetComponentInChildren<EnemyHitResponse>();
                 var enemyAnimator = enemyResponse ? enemyResponse.Animator : null;
                 hitStop.Freeze(playerAnimator, enemyAnimator, currentAttack.HitStopDuration );

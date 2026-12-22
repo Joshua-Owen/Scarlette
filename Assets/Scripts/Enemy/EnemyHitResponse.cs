@@ -39,29 +39,25 @@ public class EnemyHitResponse : MonoBehaviour
     }
 
   
-     public void PlayKnockBackClip(float knockbackStrength,HitPosition hitPosition)
+     public void PlayKnockBackClip(float knockbackStrength,HitPosition hitPosition, bool canKnockdown)
     {
         if(stagger.isStaggered) return;
         
         knockbackStrength = stagger.knockbackStrength;
         hitPosition = stagger.hitPosition;
 
-        StartCoroutine(KnockbackClip(knockbackStrength, hitPosition));
+        StartCoroutine(KnockbackClip(knockbackStrength, hitPosition, canKnockdown));
         
     }  
 
 
-    private IEnumerator KnockbackClip(float strength, HitPosition hitPosition)
+    private IEnumerator KnockbackClip(float strength, HitPosition hitPosition, bool canKnockdown)
     {
         
         if(animator)
         {
-            if(strength <= KnockdownThreshold)
-            {
-                animator. CrossFadeInFixedTime("Flinch", 0.05f);
-                yield return StartCoroutine(ClipComplete(value => isHit = !value,0));
-            }
-            else
+          
+            if (stagger.currentStagger < KnockdownThreshold && canKnockdown)
             {
                 if(hitPosition == HitPosition.Front && !isKnockedDown )
                 {
@@ -75,7 +71,12 @@ public class EnemyHitResponse : MonoBehaviour
                     animator.CrossFadeInFixedTime("FallOnFront", 0.05f);
                     yield return StartCoroutine(ClipComplete(value => isKnockedDown = !value,0));
                 }
-            }         
+            }
+            else
+            {
+                animator. CrossFadeInFixedTime("Flinch", 0.05f);
+                yield return StartCoroutine(ClipComplete(value => isHit = !value,0));
+            } 
         } 
     }
 
@@ -90,7 +91,8 @@ public class EnemyHitResponse : MonoBehaviour
 
         animator.CrossFade("Crouching Reverse", 0.1f);
         yield return StartCoroutine(ClipComplete(value => isHit = !value,0));
-        stagger.isStaggered = false;
+        stagger.ResetStagger();
+
     }
     void OnDied()
     {   

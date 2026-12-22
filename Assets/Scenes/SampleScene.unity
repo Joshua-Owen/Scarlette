@@ -151,8 +151,11 @@ MonoBehaviour:
   health: {fileID: 90205824}
   staggerRefreshRate: 3
   staggerThreshold: 4
+  staggerTimefram: 5
   knockbackStrength: 0
   hitPosition: 0
+  canKnockdown: 0
+  isStaggered: 0
 --- !u!1 &151799743
 GameObject:
   m_ObjectHideFlags: 0
@@ -2438,6 +2441,10 @@ PrefabInstance:
       propertyPath: stagger
       value: 
       objectReference: {fileID: 90205828}
+    - target: {fileID: 917207429927046598, guid: 360cb2fbd02c83d4bb6f5caa25026ab4, type: 3}
+      propertyPath: KnockdownThreshold
+      value: 91.1
+      objectReference: {fileID: 0}
     - target: {fileID: 1732021595361898201, guid: 360cb2fbd02c83d4bb6f5caa25026ab4, type: 3}
       propertyPath: maxHealth
       value: 1000
