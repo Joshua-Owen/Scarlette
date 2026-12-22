@@ -89,12 +89,5 @@ public class Stamina : MonoBehaviour
         staminaBar.value = CurrentStamina;
         //StaminaChanged?.Invoke(CurrentStamina);
     }
-    public void StaminaBarRegen()
-    {
-        if( CurrentStamina >= maxStamina) return;
-        if( CurrentStamina >= maxStamina) return;
-        
-        staminaBar.value = Mathf.Clamp(CurrentStamina + (staminaRate * Time.deltaTime),1, maxStamina);
-        
-    }
+    
 }

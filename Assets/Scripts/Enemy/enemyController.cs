@@ -3,17 +3,18 @@ using UnityEngine;
 public class enemyController : MonoBehaviour
 {
     RaycastHit hit;
-
     public Health enemyHealth;
+    public EnemyHitResponse enemyHit;
     [SerializeField] float lookRadius = 10f;
     [SerializeField] float lookDistance = 0f;
     [SerializeField] float LookRotationSpeed = 100f;
     [SerializeField] LayerMask playerLayer;
     public Transform playerTransform;
-  
+    float tempStaggerLimit = 10f;
     void Update()
     {
         LookAtPlayer();
+        
     }
 
     private void LookAtPlayer()
@@ -33,7 +34,8 @@ public class enemyController : MonoBehaviour
             var facePlayer = playerTransform != null ? playerTransform.position - transform.position : transform.forward;
             facePlayer.y = 0;
 
-            transform.rotation = enemyHealth.CurrentHealth <= 0 ? transform.rotation : Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(facePlayer), LookRotationSpeed * Time.deltaTime);
+            transform.rotation = enemyHealth.CurrentHealth <= 0 || enemyHit.isHit ? transform.rotation 
+            : Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(facePlayer), LookRotationSpeed * Time.deltaTime);
         }
     }
 

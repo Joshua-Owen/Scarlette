@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d1dddbc308cb5845bdf9fd568e20fe2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 1000
+  maxHealth: 100
 --- !u!54 &8751237342252769518
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -182,9 +182,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitReaction
   health: {fileID: 1732021595361898201}
   animator: {fileID: 2186215761142996042}
+  isHit: 0
   enemy: {fileID: 3095181524853956409}
   KnockbackStrength: 2
-  player: {fileID: 7286659727565783757, guid: 49b2155491d67f641902181fd1223a08, type: 3}
+  player: {fileID: 0}
 --- !u!114 &3095181524853956409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,6 +199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   enemyHealth: {fileID: 1732021595361898201}
+  enemyHit: {fileID: 917207429927046598}
   lookRadius: 4.38
   lookDistance: 4.48
   LookRotationSpeed: 100
@@ -376,7 +378,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 3ba47db03538e1a4187780616768d39c, type: 3}
       propertyPath: m_ApplyRootMotion
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -384,6 +384,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   stamina: {fileID: 8194559571493970256}
+  damageReductionMultiplier: 2
+  currentAttackDamage: 0
   Current: {fileID: 0}
   lightOpener: {fileID: 11400000, guid: 38907a5085a8b914aa747e61d6b07124, type: 2}
   heavyOpener: {fileID: 11400000, guid: 76b18c1c4dab49445a3297decc6be48e, type: 2}
@@ -414,10 +416,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c69b104e12a2774cbf73e903d6a4288, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stamina
-  maxStamina: 50
+  maxStamina: 100
   staminaBar: {fileID: 3629169251396693732}
   combat: {fileID: 96112443998594047}
-  staminaRate: 2
+  regenTimerBuffer: 0.5
+  staminaRate: 30
 --- !u!114 &1264637417936123329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1164,6 +1167,18 @@ PrefabInstance:
       propertyPath: playerAnimator
       value: 
       objectReference: {fileID: 5802121533246020685}
+    - target: {fileID: 8757483715398012468, guid: 70307e816a8d4d543a21f1f08217c5af, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.001
+      objectReference: {fileID: 0}
+    - target: {fileID: 8757483715398012468, guid: 70307e816a8d4d543a21f1f08217c5af, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8757483715398012468, guid: 70307e816a8d4d543a21f1f08217c5af, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0102
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

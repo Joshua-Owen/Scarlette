@@ -16,13 +16,17 @@ public class Hitbox : MonoBehaviour
     [SerializeField] LayerMask enemyLayer;
     Vector3 prevBase, prevTip;
     readonly Collider[] results = new Collider[16];
+    float staggerDamage;
+    float attackKnockback;
     float attackDamage;
-    public void Open(AttackData attack, float attackDamage)
+    public void Open(AttackData attack, float damage, float knockbackStrength, float staggerDamage)
     {
         
     Debug.Log($"Hitbox.Open on {name}", this);
         currentAttack = attack;
-        this.attackDamage = attackDamage;
+        attackDamage = damage;
+        this.staggerDamage = staggerDamage;
+        attackKnockback = knockbackStrength;
         alreadyHit.Clear();
         //debugStamps.Clear();
         prevBase = hitBoxBase.position;
@@ -59,11 +63,11 @@ public class Hitbox : MonoBehaviour
             for (int j = 0; j < count; j++)
             {
                 if (!results[j].TryGetComponent(out Hurtbox hurtbox)) continue;
-                if (hurtbox.Owner == ownHealth) continue;
+                if (hurtbox.HealthOwner == ownHealth) continue;
                 if(!alreadyHit.Add(hurtbox)) continue;
 
-                hurtbox.ReceiveHit(attackDamage);
-                var enemyResponse = hurtbox.Owner.GetComponentInChildren<EnemyHitResponse>();
+                hurtbox.ReceiveHit(attackDamage, attackKnockback, staggerDamage);
+                var enemyResponse = hurtbox.HealthOwner.GetComponentInChildren<EnemyHitResponse>();
                 var enemyAnimator = enemyResponse ? enemyResponse.Animator : null;
                 hitStop.Freeze(playerAnimator, enemyAnimator, currentAttack.HitStopDuration );
             }
@@ -75,15 +79,16 @@ public class Hitbox : MonoBehaviour
     }
 
 
-/*readonly List<(Vector3 b, Vector3 t)> debugStamps = new();
+//readonly List<(Vector3 b, Vector3 t)> debugStamps = new();
 
-    void OnDrawGizmos()
+   /* void OnDrawGizmos()
 {
      if (hitBoxBase == null || hitBoxTip == null) return;
     Gizmos.color = Color.green;
     DrawWireCapsule(hitBoxBase.position, hitBoxTip.position, hitBoxRadius);
-
-    Gizmos.color = Color.red;
+    var color = Color.red;
+    color.a = 0.10f;
+    Gizmos.color = color;
     foreach (var (b, t) in debugStamps)
         DrawWireCapsule(b, t, hitBoxRadius);
 

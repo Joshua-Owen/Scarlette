@@ -471,9 +471,31 @@
                 },
                 {
                     "name": "",
+                    "id": "0a3d2dd9-1d06-4e4f-aa2b-2474a25d8ccc",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "D.Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "3b199915-2f93-4831-8650-afeffb3a91c8",
                     "path": "<Gamepad>/buttonNorth",
                     "interactions": "Tap(duration=0.001)",
+                    "processors": "",
+                    "groups": "",
+                    "action": "H.Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5973b678-46c3-4d2a-8f86-f63d62e4dd1f",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "H.Attack",

@@ -2,11 +2,24 @@ using UnityEngine;
 
 public class Hurtbox : MonoBehaviour
 {
+    [SerializeField] Transform playerTf;
     [SerializeField] Health health;
-    public Health Owner => health;
+    public Health HealthOwner => health;
+    [SerializeField] Stagger stagger;
+    public Stagger StaggerOwner => stagger;
 
-    public void ReceiveHit(float attackDamage)
+    public void ReceiveHit(float attackDamage, float knockbackStrength, float staggerDamage)
     {
-        health.TakeDamage(attackDamage);
+        HealthOwner.TakeDamage(attackDamage);
+        StaggerOwner.ApplyStaggerDamage(staggerDamage);
+        StaggerOwner.ApplyKnockback(knockbackStrength, GetHitPosition());
+    }
+     HitPosition GetHitPosition()
+    {
+        var knockBackDir = transform.position - playerTf.position;
+
+       return Vector3.Dot(transform.forward, knockBackDir) < 0 
+       ? HitPosition.Front 
+       : HitPosition.Back;
     }
 }

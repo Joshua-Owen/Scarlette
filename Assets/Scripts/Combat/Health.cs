@@ -18,8 +18,10 @@ public class Health : MonoBehaviour
 
         CurrentHealth -= amount;
 
-        Damaged?.Invoke(amount);
+        Damaged?.Invoke(amount );
         if (CurrentHealth <= 0f) Died?.Invoke();
         Debug.Log($"current health is {CurrentHealth}");
     }
+
+   
 }

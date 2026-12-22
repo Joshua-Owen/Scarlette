@@ -25,6 +25,7 @@ public class PlayerInputs : MonoBehaviour
     [SerializeField] float heavyHoldThreshold = 0.25f;
     float heavyHoldTime;
     bool heavyWasHeld;
+    bool heavyDashTriggered;
     void Start()
     {
         moveAction = InputSystem.actions.FindAction("Player/Move");
@@ -95,15 +96,17 @@ public class PlayerInputs : MonoBehaviour
         {
             heavyHoldTime = 0f;
             heavyWasHeld = false;
+            heavyDashTriggered = false;
         }
 
         if (heavyAttackAction.IsPressed())
         {
             heavyHoldTime += Time.deltaTime;
 
-            if (heavyHoldTime >= heavyHoldThreshold)
+            if (heavyHoldTime >= heavyHoldThreshold && !heavyDashTriggered)
             {
                 heavyWasHeld = true;
+                heavyDashTriggered = true;
                 hasDashAttackInput = true;
             }
         }
@@ -117,6 +120,7 @@ public class PlayerInputs : MonoBehaviour
 
             heavyHoldTime = 0f;
             heavyWasHeld = false;
+            heavyDashTriggered = false;
         }
     }
 

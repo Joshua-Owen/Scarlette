@@ -15,9 +15,10 @@ MonoBehaviour:
   animationState: {fileID: 7400000, guid: 5a19be30e7e9ed540a7a3cba6cdadb81, type: 2}
   damage: 30
   stamina: 10
-  staggerDamage: 5
+  staggerDamage: 2
   canBeParried: 1
-  speed: 1
+  KnockbackStrength: 5
+  speed: 0.7
   lungeSpeed: 4
   HitStopDuration: 0.15
   lungeStart: 0.1

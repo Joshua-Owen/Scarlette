@@ -8,6 +8,7 @@ public class AttackData : ScriptableObject
     public float stamina = 10f;
     public float staggerDamage = 5f;
     public bool canBeParried = true;
+    public float KnockbackStrength = 0.8f;
     public float duration => animationState.length;
     public float speed = 1f;
     public float lungeSpeed = 4f;
